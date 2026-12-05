@@ -126,7 +126,8 @@
   // ---- the thread: the pieces inside the drawings are part of the drawings; between them it runs along the ground
   var pieces = [], hops = [];
   function addHop(a, b, sc) { // a and b are [x, y, z]; the line settles onto the ground between them
-    var L = Math.max(0, b[2] - a[2]) * 0.42, P1 = [a[0], 0, a[2] + L], P2 = [b[0], 0, b[2] - L], len = Math.hypot(b[0] - a[0], b[2] - a[2]) + Math.abs(a[1]) + Math.abs(b[1]);
+    // it settles onto the ground, or, where an end is below the ground (the tree's hollow), runs down to it
+    var L = Math.max(0, b[2] - a[2]) * 0.42, P1 = [a[0], Math.max(0, a[1]), a[2] + L], P2 = [b[0], Math.max(0, b[1]), b[2] - L], len = Math.hypot(b[0] - a[0], b[2] - a[2]) + Math.abs(a[1]) + Math.abs(b[1]);
     var n = Math.max(6, Math.ceil(len / 10)), pts = [], beads = [], acc = 0, lastB = 0;
     for (var i = 0; i <= n; i++) {
       var t = i / n, u = 1 - t, c0 = u * u * u, c1 = 3 * u * u * t, c2 = 3 * u * t * t, c3 = t * t * t;
