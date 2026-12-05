@@ -121,7 +121,7 @@
   // ---- the camera runs on one straight rail down the middle of the world (x = 0), at a fixed height, looking
   // straight ahead and a little down. It never turns: only its distance along the rail changes.
   var HEIGHT = 125, PITCH = 6 * Math.PI / 180;
-  stations.forEach(function (st) { if (!st.scene) st.read = st.z - 8; }); // today: far enough back to see the whole gate
+  stations.forEach(function (st) { if (!st.scene) st.read = st.z - 5.6; }); // today: far enough back to see the whole gate, and past the train
 
   // ---- the thread: the pieces inside the drawings are part of the drawings; between them it runs along the ground
   var pieces = [], hops = [];
@@ -172,31 +172,42 @@
   })();
 
   // ---- layout, and the camera's pose
-  var dpr = 1, Wd = 0, Ht = 0, cx = 0, cy = 0, F = 1, camZ = 0, target = 0, press = 0, raf = 0, last = 0, buf = null;
+  var dpr = 1, Wd = 0, Ht = 0, Hs = 0, cx = 0, cy = 0, F = 1, camZ = 0, target = 0, press = 0, raf = 0, last = 0, buf = null;
   var C = [0, 0, 0], RX = [1, 0, 0], RY = [0, 1, 0], RZ = [0, 0, 1];
   function layout() {
     dpr = Math.min(window.devicePixelRatio || 1, 2); Wd = root.clientWidth; Ht = window.innerHeight;
     var jl = journey.getBoundingClientRect().left;
     stage.style.marginLeft = -jl + 'px'; stage.style.width = Wd + 'px';
-    cv.width = Math.round(Wd * dpr); cv.height = Math.round(Ht * dpr);
+    // the canvas is the stage's size (100vh, which on phones doesn't change as the address bar comes and goes);
+    // resizing it clears it, so only when the size has really changed
+    Hs = stage.getBoundingClientRect().height || Ht;
+    var cw = Math.round(Wd * dpr), ch = Math.round(Hs * dpr);
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
     var text = document.querySelector('.journey .station > div'), right = Wd > 1200 && text ? text.getBoundingClientRect().right + 24 : 0;
-    cx = right ? (right + Wd) / 2 : Wd / 2; cy = Ht * 0.5;
+    cx = right ? (right + Wd) / 2 : Wd / 2; cy = right ? Hs * 0.5 : Ht * 0.4; // on a phone, in the space above the section's text
     F = right ? Math.min((Wd - right) * 1.05, Wd * 0.5, Ht * 0.58) : Math.min(Wd * 1.02, Ht * 0.7); // focal length: a drawing ~290 units wide fills this many pixels while you read it
     var top = journey.getBoundingClientRect().top + scrollY;
-    // beside the text, a drawing is in view while you read its section; where the text spans the page,
-    // it is there in the gap above the section, and you fly through it behind the text as you read on
-    var lead = right ? 0.24 : 0.8; // 0.25 is where the page header switches to the next section
-    var moved = false;
+    // Each section has a reading window: it opens when its first line is two-thirds of the way down the screen
+    // and closes when its text's last line is a third of the way down. Through the window the camera stays close
+    // to the drawing, creeping from A in front of its reading position to B past it; the flights to the next
+    // drawing happen between windows. Where the text spans the page (phones), the drawing sits in the space above
+    // the section, so its window is earlier: from the first line at 82% of the screen height to 42%.
+    var moved = false, prev = top - Ht * 0.65;
     stations.forEach(function (st) {
       var head = (st.el.firstElementChild || st.el).getBoundingClientRect(), sc = st.scene;
-      st.anchor = head.top + scrollY - Ht * lead;
+      var kids = st.text.children, lastLine = kids.length ? kids[kids.length - 1].getBoundingClientRect().bottom : st.text.getBoundingClientRect().bottom;
+      var h0 = head.top + scrollY - Ht * (right ? 0.67 : 0.82), h1 = right ? lastLine + scrollY - Ht * 0.33 : head.top + scrollY - Ht * 0.42;
+      h0 = Math.max(h0, prev + 40); h1 = Math.max(h1, h0 + Ht * 0.12); // a short section still gets a short window
+      st.w0 = h0; st.w1 = h1; prev = h1; st.a = A_; st.b = B_; st.fr = A_ / (A_ + B_);
       if (!sc) return;
       var X = 0, Zc = sc.Z, k = 1, yaw = 0;
       if (right && st.el.classList.contains('has-side')) {
         // the right-hand column is taken, so the drawing goes on the ground where, seen from the camera's reading
         // position on the rail, it lies in the space under the text. The camera itself never moves off the rail.
-        var t = st.text.getBoundingClientRect(), kids = st.text.children, last = kids.length ? kids[kids.length - 1].getBoundingClientRect().bottom : t.bottom; // the grid stretches the block itself to the panel's height
-        var bottom = Ht * lead + (last - head.top) + 24, room = Ht - bottom - 16;
+        // The camera reaches its reading position when the text's last line is 42% of the way down the screen, and
+        // barely moves through the window, because the drawing is close; it lies under the text, which scrolls up off it.
+        var t = st.text.getBoundingClientRect(), fr = clamp((lastLine + scrollY - Ht * 0.42 - st.w0) / (st.w1 - st.w0), 0.15, 1), atRead = st.w0 + (st.w1 - st.w0) * fr;
+        var bottom = lastLine + scrollY - atRead + 24, room = Ht - bottom - 16; // the space under the text then
         if (room > 150) {
           var c = Math.cos(PITCH), n = Math.sin(PITCH), r = (bottom + room * 0.42 - cy) / F, Cz = sc.read * Z;
           var dz = HEIGHT * (c - r * n) / (n + r * c), depth = HEIGHT * n + dz * c, w = Math.min((t.right - t.left) * 0.62, room * 1.9);
@@ -212,7 +223,7 @@
           };
           var lo = 0.12, hi = 1;
           for (var it = 0; it < 14; it++) { var mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
-          k = lo;
+          k = lo; st.a = 0.25; st.b = 0.35; st.fr = fr;
         }
       }
       if (X !== (sc.X || 0) || Zc !== sc.Zd || k !== (sc.k || 1) || yaw !== (sc.yaw || 0) || sc.fit !== k) { place(sc, X, Zc, k, yaw); sc.fit = k; moved = true; }
@@ -220,15 +231,19 @@
     if (moved) threadUp();
     stations.start = top - Ht * 0.65;
   }
-  function aim() { // scroll position to journey depth: each section's anchor puts the camera at that drawing's reading pose
+  var A_ = 1.0, B_ = 1.6; // through a reading window the camera goes from A_ in front of the reading position to B_ past it (journey units)
+  function aim() { // scroll position to journey depth: close to each drawing through its section's reading window, flying between
     var y = scrollY, prevY = stations.start, prevZ = 0;
     for (var i = 0; i < stations.length; i++) {
-      var st = stations[i], z = st.read;
-      if (y < st.anchor) return prevZ + (z - prevZ) * clamp((y - prevY) / Math.max(1, st.anchor - prevY), 0, 1);
-      prevY = st.anchor; prevZ = z;
+      var st = stations[i], z0 = st.read - st.a, z1 = st.read + st.b, ym = st.w0 + (st.w1 - st.w0) * st.fr;
+      if (y < st.w0) return prevZ + (z0 - prevZ) * ease2((y - prevY) / Math.max(1, st.w0 - prevY));
+      if (y < ym) return z0 + (st.read - z0) * (y - st.w0) / Math.max(1, ym - st.w0);
+      if (y < st.w1) return st.read + (z1 - st.read) * (y - ym) / Math.max(1, st.w1 - ym);
+      prevY = st.w1; prevZ = z1;
     }
     return prevZ;
   }
+  function ease2(u) { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); } // a flight starts and ends gently, so it joins the slow creep of the windows on either side
   function pose() { // on the rail: straight ahead, tilted down by PITCH
     var c = Math.cos(PITCH), n = Math.sin(PITCH);
     C = [0, -HEIGHT, camZ * Z]; RX = [1, 0, 0]; RY = [0, c, -n]; RZ = [0, n, c];
@@ -296,7 +311,7 @@
   }
   function revealOf(i) { // the camera's approach draws a drawing, and so does the recording reaching its part of the piece
     var sc = scenes[i], byMusic = ease((playZ - (sc.z - 6)) / 5); if (!i) return Math.max(byMusic, ease((camZ - (sc.read - 12)) / 10));
-    var A = scenes[i - 1], start = A.z - 2.5 + (sc.z - A.z) / RUN, end = Math.max(start + 1.5, sc.read - 1);
+    var A = scenes[i - 1], start = A.z - 2.5 + (sc.z - A.z) / RUN, end = Math.max(start + 1.5, sc.read - A_ - 0.4); // finished before its reading window opens
     return Math.max(byMusic, ease((camZ - start) / (end - start)));
   }
 
@@ -307,12 +322,33 @@
     var order = sc.layers.slice().sort(function (a, b) { return (!!a.top - !!b.top) || (!!b.ground - !!a.ground) || (cam(b.mid)[2] - cam(a.mid)[2]); });
     var grounds = order.filter(function (Ly) { return Ly.ground && !Ly.top; });
     grounds.forEach(function (Ly) { drawLayer(Ly, reveal, col, base); });
-    hops.forEach(function (h, k) { if (h.sc === sc) drawHop(h, -Infinity, Infinity, clamp((R - 0.3) / 0.25, 0, 1)); }); // the stretch between two pieces of one drawing
+    hops.forEach(function (h) { if (h.sc === sc) drawHop(h, -Infinity, Infinity, clamp((R - 0.3) / 0.25, 0, 1)); }); // the stretch between two pieces of one drawing
     order.forEach(function (Ly) { if (!(Ly.ground && !Ly.top)) drawLayer(Ly, reveal, col, base); });
     g.globalAlpha = 1;
   }
 
   function project(p) { var c = cam(p); return c[2] < NEAR ? null : [cx + F * c[0] / c[2], cy + F * c[1] / c[2], F / c[2], c[2]]; }
+  var NEARL = 14; // lines stop this close to the camera, rather than shooting off to infinity
+  function runsOf(p, n, lo, hi) {
+    // p holds n + 1 points (x, y, z, ...). Returns the parts with world depth z in [lo, hi] that are in front of the
+    // camera, as runs of projected points [x, y, scale, camera depth, world z]. A part that leaves and comes back
+    // starts a new run, so nothing is ever joined across the camera.
+    var out = [], run = null, i;
+    for (i = 0; i < n; i++) {
+      var az = p[3 * i + 2], bz = p[3 * i + 5], t0 = 0, t1 = 1;
+      if (az !== bz) { var ta = (lo - az) / (bz - az), tb = (hi - az) / (bz - az); t0 = Math.max(t0, Math.min(ta, tb)); t1 = Math.min(t1, Math.max(ta, tb)); }
+      else if (az < lo || az > hi) { run = null; continue; }
+      var ca = cam([p[3 * i], p[3 * i + 1], az]), cb = cam([p[3 * i + 3], p[3 * i + 4], bz]);
+      if (ca[2] !== cb[2]) { var td = (NEARL - ca[2]) / (cb[2] - ca[2]); if (cb[2] > ca[2]) t0 = Math.max(t0, td); else t1 = Math.min(t1, td); }
+      else if (ca[2] < NEARL) { run = null; continue; }
+      if (!(t1 > t0)) { run = null; continue; }
+      var at = function (t) { var x = ca[0] + (cb[0] - ca[0]) * t, y = ca[1] + (cb[1] - ca[1]) * t, q = ca[2] + (cb[2] - ca[2]) * t; return [cx + F * x / q, cy + F * y / q, F / q, q, az + (bz - az) * t]; };
+      if (!run || t0 > 1e-6) { run = [at(t0)]; out.push(run); }
+      run.push(at(t1));
+      if (t1 < 1 - 1e-6) run = null;
+    }
+    return out;
+  }
   function ribbon(P, hwOf) { // a tapered line through projected points
     var path = new Path2D(), A = [], B = [], m;
     for (m = 0; m < P.length; m++) {
@@ -324,27 +360,35 @@
     path.closePath();
     return path;
   }
-  function drawHop(h, lo, hi, part) { // the ground stretch between depths lo and hi (world), drawn up to `part` of its length
+  function drawHop(h, lo, hi, part) { // the ground stretch between world depths lo and hi, drawn up to `part` of its length
     if (part <= 0) return;
-    var P = [], last = Math.floor(h.n * part), i, q;
-    for (i = 0; i <= last; i++) {
-      var z = h.p[3 * i + 2]; if (z < lo - 40 || z > hi + 40) continue;
-      q = project([h.p[3 * i], h.p[3 * i + 1], z]); if (!q) { if (P.length > 1) break; P = []; continue; }
-      q.push(z); P.push(q);
+    var p = h.p, n = h.n, tip = null;
+    if (part < 1) { // the pen is partway along: cut the line at its tip
+      var f = h.n * part, k = Math.floor(f), u = f - k;
+      p = h.p.slice(0, 3 * (k + 1));
+      if (k < h.n && u > 0) p.push(h.p[3 * k] + (h.p[3 * k + 3] - h.p[3 * k]) * u, h.p[3 * k + 1] + (h.p[3 * k + 4] - h.p[3 * k + 1]) * u, h.p[3 * k + 2] + (h.p[3 * k + 5] - h.p[3 * k + 2]) * u);
+      n = p.length / 3 - 1; tip = p.slice(-3);
     }
-    if (P.length < 2) return;
-    for (i = 0; i < P.length - 1; i += 8) {
-      var k = Math.min(P.length - 1, i + 8), zm = (P[i][4] + P[k][4]) / 2;
-      g.globalAlpha = fade((P[i][3] + P[k][3]) / 2); g.fillStyle = inkFor(zm / Z);
-      g.fill(ribbon(P.slice(i, k + 1), function (p) { return clamp(0.95 * p[2], 0.5, 2.2); }));
-    }
-    h.beads.forEach(function (bi) {
-      if (bi > last) return;
-      var z = h.p[3 * bi + 2]; if (z < lo || z > hi) return;
-      q = project([h.p[3 * bi], h.p[3 * bi + 1], z]); if (!q) return;
-      g.globalAlpha = fade(q[3]); g.fillStyle = inkFor(z / Z); g.beginPath(); g.arc(q[0], q[1], clamp(1.2 * q[2], 0.9, 2.6), 0, 6.2832); g.fill();
+    if (n < 1) return;
+    var T = todayZ * Z;
+    [[lo, Math.min(hi, T), INK], [Math.max(lo, T), hi, BLUE]].forEach(function (w) { // ink before today, blue after
+      if (w[1] <= w[0]) return;
+      runsOf(p, n, w[0], w[1]).forEach(function (P) {
+        if (P.length < 2) return;
+        g.globalAlpha = fade(P[P.length >> 1][3]); g.fillStyle = w[2];
+        g.fill(ribbon(P, function (q) { return clamp(0.95 * q[2], 0.5, 2.2); }));
+      });
     });
-    if (part < 1 && P.length) { var e = P[P.length - 1]; g.globalAlpha = fade(e[3]); g.fillStyle = inkFor(e[4] / Z); g.beginPath(); g.arc(e[0], e[1], clamp(1.8 * e[2], 1.5, 3.2), 0, 6.2832); g.fill(); } // the pen
+    h.beads.forEach(function (bi) {
+      if (bi > n) return;
+      var z = h.p[3 * bi + 2]; if (z < lo || z >= hi) return;
+      var c = cam([h.p[3 * bi], h.p[3 * bi + 1], z]); if (c[2] < NEARL) return;
+      var q = [cx + F * c[0] / c[2], cy + F * c[1] / c[2], F / c[2]];
+      g.globalAlpha = fade(c[2]); g.fillStyle = inkFor(z / Z); g.beginPath(); g.arc(q[0], q[1], clamp(1.2 * q[2], 0.9, 2.6), 0, 6.2832); g.fill();
+    });
+    if (tip && tip[2] >= lo && tip[2] < hi) { // the pen
+      var e = cam(tip); if (e[2] >= NEARL) { var s2 = F / e[2]; g.globalAlpha = fade(e[2]); g.fillStyle = inkFor(tip[2] / Z); g.beginPath(); g.arc(cx + F * e[0] / e[2], cy + F * e[1] / e[2], clamp(1.8 * s2, 1.5, 3.2), 0, 6.2832); g.fill(); }
+    }
   }
   function thread(lo, hi) { // the ground stretches, and the garlands, between two depths (world units)
     var tipW = tipZ * Z;
@@ -353,16 +397,15 @@
       drawHop(h, lo, hi, h.z1 <= tipW ? 1 : clamp((tipW - h.z0) / (h.z1 - h.z0), 0, 1));
     });
     arches.forEach(function (A) {
-      if (A.z < lo || A.z > hi || A.z > tipW) return;
-      var q0 = cam([A.x, A.y, A.z]); if (q0[2] < NEAR) return;
-      var alpha = fade(q0[2]) * ease((tipW - A.z) / 40), col = inkFor(A.z / Z), P = [];
-      A.line.forEach(function (p) { var q = project(p); if (q) P.push(q); });
+      if (A.z < lo || A.z >= hi || A.z > tipW) return;
+      var q0 = cam([A.x, A.y, A.z]); if (q0[2] < NEARL) return;
+      var alpha = fade(q0[2]) * ease((tipW - A.z) / 40), col = inkFor(A.z / Z);
       g.globalAlpha = alpha; g.fillStyle = col;
-      if (P.length > 1) g.fill(ribbon(P, function (p) { return clamp(0.45 * p[2], 0.35, 1.1); }));
+      runsOf(A.flat, A.n, -Infinity, Infinity).forEach(function (P) { if (P.length > 1) g.fill(ribbon(P, function (q) { return clamp(0.45 * q[2], 0.35, 1.1); })); });
       var path = new Path2D();
       A.beads.forEach(function (b) {
         var sh = motif(b.m); if (!sh) return;
-        ox = 0; oy = 0; oz = 0; var c0 = cam([b.x, b.y, A.z]), U = dir([b.c, b.s, 0]), V = dir([-b.s, b.c, 0]);
+        var c0 = cam([b.x, b.y, A.z]), U = dir([b.c, b.s, 0]), V = dir([-b.s, b.c, 0]);
         ox = c0[0]; oy = c0[1]; oz = c0[2]; ux = U[0] * b.k; uy = U[1] * b.k; uz = U[2] * b.k; vx = V[0] * b.k; vy = V[1] * b.k; vz = V[2] * b.k;
         sh.forEach(function (it) { if (it.poly) addPoly(path, it.poly); else addDots(path, it.dots, it.dots.length / 3, b.k); });
       });
@@ -379,7 +422,7 @@
         var x0 = 0, id = k ? B.id : A.id, line = [], beads = [];
         for (var j = 0; j <= 40; j++) { var t = j / 40 * Math.PI, x = x0 - Math.cos(t) * 190, y = -Math.sin(t) * 235; line.push([x, y, z]); }
         for (j = 1; j < 14; j++) { var t2 = j / 14 * Math.PI, tx = Math.sin(t2) * 190, ty = -Math.cos(t2) * 235, tm = Math.hypot(tx, ty); beads.push({ x: x0 - Math.cos(t2) * 190, y: -Math.sin(t2) * 235 + 10, c: tx / tm, s: ty / tm, k: 1.3, m: id }); }
-        arches.push({ z: z, x: x0, y: -120, line: line, beads: beads });
+        arches.push({ z: z, x: x0, y: -120, flat: [].concat.apply([], line), n: line.length - 1, beads: beads });
       });
     }
   }
@@ -408,7 +451,7 @@
     tipZ = Math.max(reach(camZ), Math.min(playZ, camZ + AHEAD)); // while it plays, the music draws the thread on
     pose();
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1;
-    g.fillStyle = PAPER; g.fillRect(0, 0, Wd, Ht);
+    g.fillStyle = PAPER; g.fillRect(0, 0, Wd, Hs);
     // far to near: each drawing and the gate, with the thread and garlands in the stretches between them
     var ev = [];
     scenes.forEach(function (sc) { if (sc.Zd > C[2] - 700 && sc.Zd < C[2] + FARW + 400) ev.push({ z: sc.Zd, f: function () { scene(sc); } }); });
@@ -444,8 +487,30 @@
   strings();
   layout(); camZ = target = aim();
   addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', function () { layout(); kick(); });
-  if (window.ResizeObserver) new ResizeObserver(function () { layout(); kick(); }).observe(journey);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); kick(); });
+  // Selecting text: the gaps between sections are now tall and empty, and a drag that lets go in one makes the
+  // browser guess a text position, which can be far down the page (it then copies every section below) or even
+  // back above the heading. So when a drag ends over empty space, end the selection at the nearest edge of text:
+  // the end of the section above the gap when dragging down, the start of the section below it when dragging up.
+  var downY = null;
+  addEventListener('mousedown', function (e) { downY = e.button === 0 ? e.clientY + scrollY : null; }, true);
+  addEventListener('mouseup', function (e) {
+    var y0 = downY; downY = null;
+    var sel = getSelection(); if (y0 === null || !sel || sel.isCollapsed || !sel.rangeCount || !sel.extend) return;
+    var el = document.elementFromPoint(e.clientX, e.clientY), st = el && el.closest && el.closest('.journey .station');
+    if (!st || /^(P|H2|H3|LI|SUMMARY|A|I|B|EM|STRONG|SPAN|TD|TH|BUTTON|FIGCAPTION|BLOCKQUOTE|CAPTION)$/.test(el.tagName)) return; // let go over text: leave it
+    var down = e.clientY + scrollY >= y0, box = down ? st : st.nextElementSibling;
+    if (!box) return;
+    var walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { // visible text only: not inside a closed <details>, except its summary
+      if (!/\S/.test(n.data)) return NodeFilter.FILTER_SKIP;
+      var d = n.parentElement.closest('details'); if (d && !d.open && !n.parentElement.closest('summary')) return NodeFilter.FILTER_SKIP;
+      return NodeFilter.FILTER_ACCEPT; } }), first = walk.nextNode(), lastN = first;
+    if (!first) return;
+    while (walk.nextNode()) lastN = walk.currentNode;
+    if (down) sel.extend(lastN, lastN.data.replace(/\s+$/, '').length); else sel.extend(first, first.data.length - first.data.replace(/^\s+/, '').length);
+  }, true);
+  function relayout() { layout(); target = aim(); var v = journey.getBoundingClientRect(); if (v.bottom > 0 && v.top < Ht) render(); kick(); } // redraw now, so a resize never shows a blank canvas
+  addEventListener('resize', relayout);
+  if (window.ResizeObserver) new ResizeObserver(relayout).observe(journey);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   kick();
 })();

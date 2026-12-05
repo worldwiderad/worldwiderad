@@ -186,7 +186,6 @@ seed(41);
     const n = 8 + Math.round(rnd(0, 3));
     for (let k = 0; k < n; k++) { const x = rnd(-420, 420), w = rnd(9, 20) * (1 + z / 600); if (Math.abs(z) < 30 && Math.abs(x) < 110) continue; sea.push(curve([[x, -z], [x + w * 0.5, -z - w * 0.16], [x + w, -z]], 'k1', 0.25)); }
   }
-  sea.push(curve([[-600, -440], [-200, -436], [200, -441], [600, -437]], 'k1', 0.6)); // the horizon line of the swell
   const wake = [[-330, 86], [-260, 56], [-190, 28], [-130, 9], [-91, 0]];
   sea.push(curve([[-91, -2], [-140, -22], [-210, -46], [-290, -70]], 'k1', 0.5));
   [[-150, 14], [-200, 30], [-240, 46], [-170, -30], [-230, -52]].forEach(([x, v]) => sea.push(curve([[x, v], [x + 5, v - 2.5], [x + 10, v]], 'k1', 0.2)));
@@ -214,14 +213,14 @@ seed(41);
 
 // Learning what to prove: mathematics as a tree. Roots are the axioms, the trunk is the library, and every
 // proved result is a branch that later results grow from; fruit are results, and a few branches are cut back.
-// The thread dives to a root, climbs it into the trunk and up through the crown; the camera rises over the top.
+// The thread dives to a root, climbs it into the trunk and out along a limb; the camera flies through the V between the two limbs.
 seed(53);
 {
   const roots = [];
   let climb = null;
   [[-62, 30], [-34, 36], [-10, 40], [16, 38], [42, 34], [66, 26]].forEach(([dx, len], i) => {
     const a = [120 + dx * 0.08, 135], m = [120 + dx * 0.45, 135 + len * 0.55], e = [120 + dx, 135 + len];
-    if (dx === 42) { climb = [e, m, a, [121.5, 116], [120.5, 97], [120, 70], [119.5, 40], [120, 6]]; return; }
+    if (dx === 42) { climb = [e, m, a, [121.5, 116], [122, 97], [131.5, 83.5], [141, 70], [151, 53], [158, 38]]; return; } // up the trunk and out along the right limb, clear of the gap the camera flies through
     roots.push(curve([a, m, e], i % 2 ? 'k' : 'k1'));
     if (len > 30) roots.push(curve([m, [m[0] + dx * 0.25, m[1] + 9], [m[0] + dx * 0.32 + rnd(-4, 4), m[1] + 16]], 'k1'));
   });
@@ -229,15 +228,16 @@ seed(53);
   const trunk = [fill([[110, 135], [112.5, 122], [114.5, 108], [115, 96], [125, 96], [125.5, 108], [127.5, 122], [131, 135], [124, 132], [116, 132]]),
     ...hatch([[121, 100], [125, 100], [126.5, 118], [128.5, 132], [122, 132]], 80, 2.2, { t: 'k1' })];
   const levels = [[], [], [], [], []], tips = [], cut = [];
-  const grow = (x, y, a, len, d) => {
+  const grow = (x, y, a, len, d, side) => {
+    if (side && d) a = side < 0 ? Math.min(a, -0.04) : Math.max(a, 0.04); // keep the V between the two limbs open
     const e = [x + Math.sin(a) * len, y - Math.cos(a) * len], m = [(x + e[0]) / 2 + Math.cos(a) * len * 0.08 * (rnd() - 0.5), (y + e[1]) / 2 + Math.sin(a) * len * 0.08];
     levels[d].push(curve([[x, y], m, e], d === 0 ? 'k2' : d < 2 ? 'k' : 'k1', 0.1));
     if (d === 4) { const r = rnd(); if (r < 0.5) tips.push(fill(ellipsePts(e[0], e[1] - 1, 2.6, 2.6, 0, 360, 0, 0.03, 40))); else tips.push(fill(ellipsePts(e[0] + Math.sin(a) * 2.6, e[1] - Math.cos(a) * 2.6, 3.6, 1.4, 0, 360, a * 180 / Math.PI - 90, 0.02, 40))); return; }
     if (d >= 2 && rnd() < 0.12) { cut.push(line(e[0] - 2.4, e[1] - 1.6, e[0] + 2.4, e[1] + 1.6, 'k1', { over: 0.1 })); return; } // cut back: not worth growing
     const n = d === 0 ? 3 : rnd() < 0.25 ? 3 : 2, spread = d === 0 ? 0.42 : 0.5;
-    for (let i = 0; i < n; i++) grow(e[0], e[1], a + (n === 3 ? (i - 1) * spread : (i ? 1 : -1) * spread * 0.62) + rnd(-0.1, 0.1), len * rnd(0.68, 0.78), d + 1);
+    for (let i = 0; i < n; i++) grow(e[0], e[1], a + (n === 3 ? (i - 1) * spread : (i ? 1 : -1) * spread * 0.62) + rnd(-0.1, 0.1), len * rnd(0.68, 0.78), d + 1, side);
   };
-  [-0.62, -0.06, 0.55].forEach((a, i) => grow(120 + (i - 1) * 3, 97, a, [27, 31, 26][i], 0));
+  [-0.6, 0.6].forEach((a, i) => grow(120 + (i ? 2.5 : -2.5), 97, a, 33, 0, i ? 1 : -1));
   scene('prove', [lay([...roots, ...trunk, ...levels.flat(), ...cut, ...tips], UP(), [0, 0, 0], [120, 134], 1.4)], [{ L: 0, pts: climb }], 380);
 }
 
@@ -279,9 +279,9 @@ seed(71);
   const deck = [paper([[46, 106], [194, 106], [194, 132], [46, 132]]), poly([[46, 106], [194, 106], [194, 132], [46, 132], [46, 106]], 'k'), poly([[102, 121], [138, 121], [138, 131], [102, 131], [102, 121]], 'k1')];
   for (let row = 0; row < 3; row++) for (let x = 54 + row * 2; x < 186; x += 9.4) deck.push(poly([[x, 108.6 + row * 4], [x + 6.6, 108.6 + row * 4], [x + 6.6, 111.4 + row * 4], [x, 111.4 + row * 4], [x, 108.6 + row * 4]], 'k1'));
   const screen = [paper([[64, 36], [176, 36], [176, 106], [64, 106]]), poly([[64, 106], [64, 36], [176, 36], [176, 106], [64, 106]], 'k'), poly([[72, 98], [72, 44], [168, 44], [168, 98], [72, 98]], 'k1'),
-    poly([[80, 49], [77, 52], [80, 55]], 'k1'), line(83.5, 56, 85.5, 48, 'k1', { over: 0 }), poly([[89, 49], [92, 52], [89, 55]], 'k1'),
-    ...[[80, 112, 61], [86, 108, 66], [86, 118, 71], [92, 110, 76], [86, 104, 81], [80, 100, 86]].map(([a, b, y]) => line(a, y, b, y, 'k1', { over: 0, bow: 0.01 })),
-    fillPoly([[151, 87], [156, 87], [156, 92.5], [151, 92.5]])];
+    poly([[80, 60], [77, 63], [80, 66]], 'k1'), line(83.5, 67, 85.5, 59, 'k1', { over: 0 }), poly([[89, 60], [92, 63], [89, 66]], 'k1'),
+    ...[[80, 112, 71], [86, 108, 75.5], [86, 118, 80], [92, 110, 84.5], [80, 100, 89]].map(([a, b, y]) => line(a, y, b, y, 'k1', { over: 0, bow: 0.01 })),
+    fillPoly([[151, 89.5], [156, 89.5], [156, 95], [151, 95]])];
   const watch = [ellipse(214, 30, 15, 15, 'k'), line(214, 11, 214, 15, 'k1'), poly([[209.5, 9], [218.5, 9]], 'k2'), line(225, 17, 228, 14, 'k1'), line(214, 30, 214, 20, 'k2', { over: 0 }), line(214, 30, 221, 33, 'k1', { over: 0 })];
   [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([u, v]) => watch.push(line(214 + u * 11, 30 + v * 11, 214 + u * 13.2, 30 + v * 13.2, 'k1', { over: 0 })));
   const s = 2.3, hinge = [0, 0, -(106 - 119) * s];
@@ -289,7 +289,7 @@ seed(71);
     lay(deck, FLAT(), [0, 0, 0], [120, 119], s),
     lay(screen, LEAN(12), hinge, [120, 106], s),
     lay(watch, UP(-24), [196, 0, -60], [214, 46], 1.5),
-  ], [{ L: 0, pts: [[14, 176], [22, 150], [34, 126], [46, 110], [62, 106]] }, { L: 1, pts: [[66, 104], [76, 96], [100, 92.5], [149, 92.5]] }], 470);
+  ], [{ L: 0, pts: [[14, 176], [22, 150], [34, 126], [46, 110], [62, 106]] }, { L: 1, pts: [[66, 104], [76, 97], [100, 94], [149, 94]] }], 470);
 }
 
 // Next: a symphony in movements I to IV, fanned out, and the conductor's baton, which is where the thread ends.
