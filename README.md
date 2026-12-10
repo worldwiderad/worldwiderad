@@ -16,7 +16,8 @@ Everything is plain HTML, CSS and JavaScript. GitHub Pages runs Jekyll on every 
 | `train-pointillism/watch/index.html` | The Train Pointillism video player (HLS, from `static/train-pointillism/`) |
 | `train-pointillism/index.html` | Redirects to the homepage entry (`/#train`) so older links still work |
 | `static/fonts/` | Petrona and a Bravura subset (both OFL; licences alongside) |
-| `static/score/` | `piece.svg` (the notes), `piece-played.svg` (the same notes in blue), `motif-*.svg` (motif highlights) |
+| `static/score/` | `piece.svg` (the notes), `piece-played.svg` (the same notes in blue), `motif-*.svg` (one blue layer per theme, generated) |
+| `_tools/score/motifs.py` | Finds every return of each theme in `piece.svg` and writes the `motif-*.svg` layers |
 | `static/audio/` | `4part.m4a` (AAC) and `4part.webm` (Opus, used when AAC can't play) |
 | `static/og.png`, `static/favicon.svg` | Link preview image and favicon |
 | `_tools/timeline.py` | Gives the timeline position of a date (Jekyll doesn't publish `_` folders) |
@@ -25,6 +26,42 @@ Everything is plain HTML, CSS and JavaScript. GitHub Pages runs Jekyll on every 
 | `jlec-form/`, `hackathon/`, `Page-2.html`, `css/`, `js/`, `vendor/`, `images/` | Older pages, kept as they are |
 
 Don't put anything under `/assets/`: the Pages theme writes `/assets/css/style.css` there.
+
+## The score at the top
+
+The first screen is one figure, `<figure class="score">`: the play button and a line of notes about the piece, a conductor's staff (parts, tempo, key and time signatures), the theme labels, the drawing of every note, and my timeline under it. Everything in it does something:
+
+- The round button plays and pauses. Clicking anywhere in the drawing plays from that point, and hovering shows the time you'd start from.
+- The numerals **I** to **IV** are the four parts. Pointing at one puts its note in the line under the title and veils the rest of the score; clicking plays from its start.
+- The boxed labels are themes. Pointing at one lights up every place it returns; clicking plays its passages one after another, and clicking again stops.
+- The timeline labels are links to their sections.
+
+Without JavaScript the play button is a plain link to the recording, the parts are inert and the theme labels aren't shown.
+
+### Editing a part or a theme
+
+Each part is a `<button class="part">` and each theme a `<button class="motif">` in `index.html`. Their text lives in attributes:
+
+| Attribute | What it is |
+|---|---|
+| `data-name`, `data-at` | The bold name and the italic time shown in front of the note |
+| `data-note` | The note itself. Keep it under about 330 characters so it fits three lines on a narrow laptop |
+| `data-from`, `data-span` (parts) | Start in seconds, and `left,width` of the part as percentages of the score |
+| `data-m` (themes) | Which highlight layers to show: one or more of `call`, `run`, `rock`, `arp`, `theme` |
+| `data-play` (themes) | The passages a click plays, as `start:length` in seconds, separated by commas |
+| `style="left:…%"` | Where it sits: seconds divided by 593.32, times 100. `--at` only times the opening animation |
+
+The labels are placed by the script (`arrange()`), which moves any that would collide onto a second row, so a new theme only needs its `left`.
+
+The highlight layers are generated, so they always line up with the drawing:
+
+```sh
+python3 _tools/score/motifs.py --list
+```
+
+That rewrites the five `static/score/motif-*.svg` files and prints the time of every return it found. The rules for each theme (which tracks, which seconds, what counts as a run or a call) are in the script's `find()`. To add a layer, add its rule there, add its name to the list of layers near the top of the homepage's script (`['run', 'call', 'rock', 'theme', 'arp']`), and use that name in a theme's `data-m`.
+
+The key signatures on the conductor's staff are the ones written in the MIDI file, which don't always match the key the music sounds in. The notes go by what sounds.
 
 ## Dates and the timeline
 
@@ -42,7 +79,7 @@ A section can leave `data-f` empty (`data-f=""`). It then shares the music of th
 
 ### Adding a timeline item
 
-A single event is a `<span class="dot" style="left:X%">` with a label `<span class="lab" style="left:X+0.6%">`; a period is `<span class="span" style="left:START%;width:LENGTH%">`. Put it in a lane with room, copy it into the pinned bar's `.mini`, and add a line to the phone list (`<ol class="evlist">`). A new station needs `data-f` (its position divided by 100) and has to sit in date order among the others.
+A single event is a `<span class="dot" style="left:X%">` with a label `<a class="lab" href="#section" style="left:X+0.6%">` that links to its section (a plain `<span class="lab">` in the pinned bar); a period is `<span class="span" style="left:START%;width:LENGTH%">`. Put it in a lane with room, copy it into the pinned bar's `.mini`, and add a line to the phone list (`<ol class="evlist">`). To make the dot or bar itself clickable in the big staff, add an `<a class="hit" href="#section" tabindex="-1" aria-hidden="true">` after the lanes, with `--l` set to the lane (0, 1 or 2) and `left:calc(X% - 0.6rem);width:1.2rem` for a dot, or the bar's own `left` and `width` for a period. A new station needs `data-f` (its position divided by 100) and has to sit in date order among the others.
 
 ### When a future item happens
 
