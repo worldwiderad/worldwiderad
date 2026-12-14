@@ -29,12 +29,13 @@ Don't put anything under `/assets/`: the Pages theme writes `/assets/css/style.c
 
 ## The score at the top
 
-The first screen is one figure, `<figure class="score">`: the play button and a line of notes about the piece, a conductor's staff (parts, tempo, key and time signatures), the theme labels, the drawing of every note, and my timeline under it. Everything in it does something:
+The first screen is one figure, `<figure class="score">`: the play button and a line of notes about the piece, a conductor's staff (parts, tempo and time signatures), the theme labels, the drawing of every note, and my timeline under it. Everything in it does something:
 
 - The round button plays and pauses. Clicking anywhere in the drawing plays from that point, and hovering shows the time you'd start from.
 - The numerals **I** to **IV** are the four parts. Pointing at one puts its note in the line under the title and veils the rest of the score; clicking plays from its start.
 - The boxed labels are themes. Pointing at one lights up every place it returns; clicking plays its passages one after another, and clicking again stops.
 - The timeline labels are links to their sections.
+- "Sound on scroll" beside the title plays the piece along with the page as you scroll. The bar that pins to the top once you scroll carries the same switch.
 
 Without JavaScript the play button is a plain link to the recording, the parts are inert and the theme labels aren't shown.
 
@@ -61,7 +62,7 @@ python3 _tools/score/motifs.py --list
 
 That rewrites the five `static/score/motif-*.svg` files and prints the time of every return it found. The rules for each theme (which tracks, which seconds, what counts as a run or a call) are in the script's `find()`. To add a layer, add its rule there, add its name to the list of layers near the top of the homepage's script (`['run', 'call', 'rock', 'theme', 'arp']`), and use that name in a theme's `data-m`.
 
-The key signatures on the conductor's staff are the ones written in the MIDI file, which don't always match the key the music sounds in. The notes go by what sounds.
+The staff shows tempo and time signatures only. The MIDI file's key signatures don't match the keys the music sounds in, so they're left off; the notes go by what sounds.
 
 ## Dates and the timeline
 
@@ -77,9 +78,13 @@ The anchor list in `_tools/timeline.py` has to match the one in the script at th
 
 A section can leave `data-f` empty (`data-f=""`). It then shares the music of the section before it, so it can sit in date order without re-spacing the score or the timeline.
 
+### The date beside a section
+
+Each section's `<p class="when">` holds a date or a range and nothing else; a status ("preregistered", "being finalised") goes in the text. Join the words with non-breaking spaces so that a range can only wrap before "to".
+
 ### Adding a timeline item
 
-A single event is a `<span class="dot" style="left:X%">` with a label `<a class="lab" href="#section" style="left:X+0.6%">` that links to its section (a plain `<span class="lab">` in the pinned bar); a period is `<span class="span" style="left:START%;width:LENGTH%">`. Put it in a lane with room, copy it into the pinned bar's `.mini`, and add a line to the phone list (`<ol class="evlist">`). To make the dot or bar itself clickable in the big staff, add an `<a class="hit" href="#section" tabindex="-1" aria-hidden="true">` after the lanes, with `--l` set to the lane (0, 1 or 2) and `left:calc(X% - 0.6rem);width:1.2rem` for a dot, or the bar's own `left` and `width` for a period. A new station needs `data-f` (its position divided by 100) and has to sit in date order among the others.
+A single event is a `<span class="dot" style="left:X%">` and a period is a `<span class="span" style="left:START%;width:LENGTH%">`. Each gets a label that links to its section, `<a class="lab" href="#section" style="left:…">` (a plain `<span class="lab">` in the pinned bar). Every label starts at the left edge of its mark: give it the mark's own `left`, and add the class `d` (`lab d`) when the mark is a dot. If two labels would then collide, move one item to another lane rather than nudging its label. Put it in a lane with room, copy it into the pinned bar's `.mini`, and add a line to the phone list (`<ol class="evlist">`). To make the dot or bar itself clickable in the big staff, add an `<a class="hit" href="#section" tabindex="-1" aria-hidden="true">` after the lanes, with `--l` set to the lane (0, 1 or 2) and `left:calc(X% - 0.6rem);width:1.2rem` for a dot, or the bar's own `left` and `width` for a period. A new station needs `data-f` (its position divided by 100) and has to sit in date order among the others.
 
 ### When a future item happens
 

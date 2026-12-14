@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" style="--now:84.06%">
+<html lang="en" style="--now:84.88%">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,7 +38,7 @@ header p { margin: 0.6rem 0 0; max-width: 40rem; }
 .links a { display: inline-block; margin-left: 1.1rem; }
 
 /* The first screen: a transport and a programme note, the score, and my timeline as one more staff under it. */
-.score { --m: 9.5rem; --sysh: clamp(14rem, calc(100vh - 42.2rem), 32rem); margin: 1.4rem 0 3rem; position: relative; }
+.score { --m: 9.5rem; --sysh: clamp(14rem, calc(100vh - 41rem), 32rem); margin: 1.4rem 0 3rem; position: relative; }
 .row { position: relative; margin-left: var(--m); }
 .top { position: relative; z-index: 2; background: #fff; display: grid; grid-template-columns: var(--m) minmax(0, 1fr); align-items: center; padding-bottom: 0.4rem; }
 .transport { display: contents; }
@@ -52,7 +52,9 @@ header p { margin: 0.6rem 0 0; max-width: 40rem; }
 .ttl b { font-size: 1.5rem; font-weight: 600; font-style: italic; }
 .ttl span { font-size: 0.85rem; color: #555; }
 .ttl .clock { margin-left: auto; color: #2340a8; font-variant-numeric: tabular-nums; }
+.ttl .snd { order: 1; align-self: center; margin-left: 0.3rem; font-size: 0.75rem; }
 .note { grid-column: 2; margin: 0.25rem 0 0; font-size: 0.9rem; line-height: 1.4; max-width: 70rem; min-height: 4.2em; }
+@media (min-width: 1560px) { .note { min-height: 2.8em; } .score { --sysh: clamp(14rem, calc(100vh - 39.6rem), 32rem); } } /* the notes fit two lines from here up */
 .note b { font-weight: 600; }
 .note .t { font-style: italic; color: #555; margin: 0 0.5em 0 0.35em; }
 
@@ -75,10 +77,9 @@ header p { margin: 0.6rem 0 0; max-width: 40rem; }
 .part:hover:enabled em, .part:focus-visible em, .part.on em { text-decoration-color: currentColor; }
 .tempo { top: 1.55rem; }
 .tempo.burst { margin-left: 2.4rem; }
-.gl, .sig i, .ts span { font-family: Bravura; font-weight: 400; font-style: normal; }
+.gl, .ts span { font-family: Bravura; font-weight: 400; font-style: normal; }
 .gl { font-size: 1.4em; line-height: 0; vertical-align: -0.1em; margin-right: 0.15em; }
 .sig { top: 3.1rem; height: 1.2rem; display: flex; margin-left: 0.3rem; }
-.sig i { display: block; font-size: 1.2rem; line-height: 0; margin-top: calc(1.2rem - var(--y) * 0.15rem); width: 0.42rem; }
 .ts { display: block; position: relative; width: 0.75rem; margin-left: 0.3rem; font-size: 1.2rem; }
 .ts span { position: absolute; left: 0; line-height: 0; }
 .ts span:first-child { top: 0.3rem; } .ts span:last-child { top: 0.9rem; }
@@ -130,6 +131,7 @@ header p { margin: 0.6rem 0 0; max-width: 40rem; }
 .dot.open { background: #fff; border: 2px solid #2340a8; box-sizing: border-box; }
 .tie.done { border-color: #000; }
 .tie { bottom: 0.45rem; height: 0.45rem; border: 1px solid #2340a8; border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.lab.d { margin-left: -5px; } /* over a dot: start at the dot's left edge */
 .lab { bottom: 1rem; white-space: nowrap; font-style: italic; z-index: 1; background: linear-gradient(#fff, #fff) 0 0.2em / 100% 1.15em no-repeat; }
 a.lab { text-decoration-color: #999; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a.lab:hover, a.lab:focus-visible { color: #2340a8; text-decoration-color: currentColor; text-decoration-thickness: 1px; }
@@ -139,9 +141,11 @@ a.lab.plan { text-decoration-color: currentColor; }
 .today span { position: absolute; top: -1.1rem; left: 0.3rem; font-size: 0.72rem; font-style: italic; color: #2340a8; white-space: nowrap; }
 .head { position: absolute; top: 0; bottom: 0; left: calc(var(--m) + (100% - var(--m)) * var(--f, 0)); border-left: 2px solid #2340a8; display: none; pointer-events: none; }
 .score.moved .head { display: block; }
-.score figcaption { position: relative; z-index: 1; background: #fff; padding: 1.1rem max(0px, calc(100% - var(--m) - 64rem)) 0 var(--m); font-size: 0.9rem; line-height: 1.45; }
-.hear, .pin .ctl button { font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45em; border: 1px solid #000; border-radius: 2em; padding: 0.05em 0.8em 0.05em 0.7em; background: #fff; color: #000; white-space: nowrap; transition: background-color .12s, color .12s; }
+.score figcaption { position: relative; z-index: 1; background: #fff; padding: 1.1rem max(0px, calc(100% - var(--m) - 64rem)) 0 var(--m); font-size: 0.9rem; line-height: 1.45; text-wrap: balance; }
+[hidden] { display: none !important; }
+.hear, .snd, .pin .ctl button { font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45em; border: 1px solid #000; border-radius: 2em; padding: 0.05em 0.8em 0.05em 0.7em; background: #fff; color: #000; white-space: nowrap; transition: background-color .12s, color .12s; }
 .hear, .pin .ctl .lis { background: #000; color: #fff; }
+.station .hear { display: flex; margin: 0 0 0.9rem; }
 .hear::before, .lis::before { font-size: 0.8em; }
 .hear:hover, .pin .ctl .lis:hover { background: #2340a8; border-color: #2340a8; }
 .hear { font-size: 0.9em; vertical-align: 0.05em; }
@@ -183,9 +187,9 @@ a.lab.plan { text-decoration-color: currentColor; }
 .pin .ph { position: absolute; top: -0.2rem; bottom: 0; left: calc(var(--f, 0) * 100%); border-left: 2px solid #2340a8; }
 .pin .today2 { position: absolute; top: 3.3rem; bottom: 1.5rem; left: var(--now); border-left: 1px dashed #2340a8; }
 .pin .ctl { font-size: 0.75rem; padding-top: 0.4rem; display: flex; gap: 0.5rem; position: relative; z-index: 1; background: #fff; }
-.pin .ctl .snd::before { content: ""; width: 1.5em; height: 0.8em; border: 1px solid currentColor; border-radius: 1em; background: radial-gradient(circle at 0.4em 50%, currentColor 0.24em, transparent 0.27em); }
-.pin .ctl .snd[aria-pressed="true"] { background: #2340a8; border-color: #2340a8; color: #fff; }
-.pin .ctl .snd[aria-pressed="true"]::before { background: radial-gradient(circle at calc(100% - 0.4em) 50%, currentColor 0.24em, transparent 0.27em); }
+.snd::before { content: ""; width: 1.5em; height: 0.8em; border: 1px solid currentColor; border-radius: 1em; background: radial-gradient(circle at 0.4em 50%, currentColor 0.24em, transparent 0.27em); }
+.snd[aria-pressed="true"] { background: #2340a8; border-color: #2340a8; color: #fff; }
+.snd[aria-pressed="true"]::before { background: radial-gradient(circle at calc(100% - 0.4em) 50%, currentColor 0.24em, transparent 0.27em); }
 
 .station { display: grid; grid-template-columns: 9.5rem minmax(0, 36rem); column-gap: 2.5rem; padding: 2.6rem 0 3rem; }
 .station.has-side { grid-template-columns: 9.5rem minmax(0, 36rem) minmax(0, 20rem); padding-bottom: 4rem; }
@@ -215,29 +219,17 @@ figure.lead figcaption { margin-top: 0.7rem; color: #333; }
 
 footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
-.ask { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: #fff; border-top: 1px solid #000; padding: 0.45rem 4vw 0.5rem; font-size: 0.9rem; line-height: 1.3; display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.6rem; transform: translateY(105%); visibility: hidden; transition: transform .35s, visibility 0s .35s; }
-.ask.show { transform: none; visibility: visible; transition: transform .35s; }
-.ask p { margin: 0 0.5rem 0 0; }
-.ask button { font: inherit; cursor: pointer; padding: 0.05rem 0.85rem; border: 1px solid #000; border-radius: 2em; background: #fff; color: #000; }
-.ask .yes { background: #000; color: #fff; }
-.ask button:hover { background: #2340a8; border-color: #2340a8; color: #fff; }
-.ask .timer { position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: #2340a8; transform-origin: left; animation: drain 5s linear forwards paused; }
-.ask.show .timer { animation-play-state: running; }
-.ask.show:hover .timer, .ask.show:focus-within .timer { animation-play-state: paused; }
-@keyframes drain { to { transform: scaleX(0); } }
-@media (max-width: 1200px) { .ask { padding: 0.5rem 1.1rem 0.6rem; } }
 .evlist { display: none; }
 
 @media (min-width: 1201px) and (max-height: 900px) { /* a short window: tighten the top so the timeline stays in view */
   .page { padding-top: 1.4rem; }
   h1 { font-size: 3.4rem; }
   header p { margin-top: 0.4rem; }
-  .score { --sysh: clamp(12rem, calc(100vh - 39.1rem), 32rem); margin-top: 1rem; }
+  .score { --sysh: clamp(12rem, calc(100vh - 38.3rem), 32rem); margin-top: 1rem; }
 }
-@media (min-width: 1201px) and (max-width: 1320px) { .sig i { width: 0.34rem; } }
 @media (prefers-reduced-motion: reduce) {
   .score *, .score *::after { animation: none !important; transition: none !important; }
-  .pin, .ask { transition: none; }
+  .pin { transition: none; }
 }
 
 @media (max-width: 1200px) {
@@ -252,6 +244,7 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   .play { width: 3rem; height: 3rem; margin: 0; flex-shrink: 0; }
   .ttl { flex: 1; flex-wrap: wrap; gap: 0 0.6rem; }
   .ttl .clock { margin-left: 0; }
+  .ttl .snd { margin: 0.35rem 100% 0 0; font-size: 0.7rem; }
   .note { order: 4; position: relative; z-index: 2; background: #fff; min-height: 0; max-width: 38rem; margin: 0; padding: 0.1rem 0 1rem; font-size: 0.85rem; }
   .score .cond { order: 0; height: 1.7rem; background: none; } .score .system { order: 1; } .score .ruler { order: 2; }
   .score .motifs { order: 3; } .score .staff { order: 5; } .score .months { order: 6; } .score .evlist { order: 7; } .score figcaption { order: 8; }
@@ -295,14 +288,14 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
 .stage { position: sticky; top: 0; z-index: 0; height: 100vh; margin-bottom: -100vh; pointer-events: none; -webkit-user-select: none; user-select: none; }
 .stage canvas { display: block; width: 100%; height: 100%; }
 .ink-on .station { position: relative; z-index: 1; isolation: isolate; padding-bottom: 78vh; } /* the flights to the next drawing happen in these gaps */
-.ink-on .station::before { content: ""; position: absolute; z-index: -1; left: -2.6rem; top: 1.1rem; bottom: calc(78vh - 1.8rem); width: min(calc(100% + 5.2rem), 54rem); background: rgba(255, 255, 255, 0.9);
+.ink-on .station::before { content: ""; position: absolute; z-index: -1; left: -2.6rem; top: 1.1rem; bottom: calc(78vh - 1.8rem); width: min(calc(100% + 5.2rem), 54rem); background: #fff;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 2.6rem, #000 calc(100% - 3.2rem), transparent), linear-gradient(to bottom, transparent, #000 1.4rem, #000 calc(100% - 1.6rem), transparent); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 2.6rem, #000 calc(100% - 3.2rem), transparent), linear-gradient(to bottom, transparent, #000 1.4rem, #000 calc(100% - 1.6rem), transparent); mask-composite: intersect; transition: background-color .6s; }
 .ink-on .station.has-side::before { width: min(calc(100% + 5.2rem), 77rem); }
 @media (min-width: 1201px) { /* with a side panel, each column gets its own backing, so the drawing can show under the text */
   .ink-on .station.has-side::before { display: none; }
   .ink-on .station.has-side > * { position: relative; align-self: start; }
-  .ink-on .station.has-side > *::before { content: ""; position: absolute; z-index: -1; inset: -1.1rem -1.6rem -1.3rem; background: rgba(255, 255, 255, 0.9);
+  .ink-on .station.has-side > *::before { content: ""; position: absolute; z-index: -1; inset: -1.1rem -1.6rem -1.3rem; background: #fff;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent), linear-gradient(to bottom, transparent, #000 1.1rem, #000 calc(100% - 1.3rem), transparent); -webkit-mask-composite: source-in;
     mask-image: linear-gradient(to right, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent), linear-gradient(to bottom, transparent, #000 1.1rem, #000 calc(100% - 1.3rem), transparent); mask-composite: intersect; }
 }
@@ -310,12 +303,12 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
 @media (max-width: 1200px) {
   .ink-on .journey > .station:first-of-type { margin-top: 85vh; }
   .ink-on .station { padding-bottom: 62vh; }
-  .ink-on .station::before { left: -1.1rem; top: 0; width: calc(100% + 2.2rem); bottom: calc(62vh - 1.8rem); background: rgba(255, 255, 255, 0.97); } /* drawings fly past behind the text here */
+  .ink-on .station::before { left: -1.1rem; top: 0; width: calc(100% + 2.2rem); bottom: calc(62vh - 1.8rem); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.4rem, #000 calc(100% - 1.6rem), transparent); mask-image: linear-gradient(to bottom, transparent, #000 1.4rem, #000 calc(100% - 1.6rem), transparent); } /* the text spans the screen here, so drawings pass behind it */
   .ink-on .station.has-side::before { width: calc(100% + 2.2rem); }
   .ink-on .station.here::before { bottom: calc(62vh - 1rem); }
 }
 </style>
-<noscript><style>.motifs, .score .js { display: none; } .system { cursor: default; }</style></noscript>
+<noscript><style>.motifs { display: none; } .system { cursor: default; }</style></noscript>
 </head>
 <body>
 <div class="page">
@@ -331,10 +324,10 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
 <figure class="score" aria-label="4part: every note of the piece as a score, with my timeline under it">
   <div class="top">
     <div class="transport"><a class="play" href="/static/audio/4part.m4a" aria-label="Listen to 4part"></a>
-    <div class="ttl"><b>4part</b> <span>for orchestra, 9:53</span><span class="clock" aria-hidden="true"></span></div></div>
-    <p class="note" aria-live="polite" data-hint="Press play, or click anywhere in the score to start from there. The boxed labels mark its themes and the numerals its four parts: choose one to read about it and to hear it.">Every note of a piece I wrote for orchestra: 48 tracks, 9 minutes 53.</p>
+    <div class="ttl"><b>4part</b> <span>for orchestra, 9:53</span><button hidden type="button" class="snd" title="Plays the piece along with the page as you scroll">Sound on scroll: off</button><span class="clock" aria-hidden="true"></span></div></div>
+    <p class="note" aria-live="polite" data-hint="Click anywhere in the score to play from there, or choose one of its themes or parts.">Every note of a piece I wrote.</p>
   </div>
-  <div class="row cond"><span class="clef" aria-hidden="true"></span><button disabled type="button" class="part" style="--at:0.000;left:0.00%" data-from="0.0" data-span="0.00,16.74" data-name="Part I, Initialisation" data-at="0:00 to 1:39" data-note="In A major at 100 beats a minute. A fanfare for the full orchestra, built from the horn call and the scale runs, with a burst at 160 from 0:25.">I <em>Initialisation</em></button><button disabled type="button" class="part" style="--at:0.232;left:16.74%" data-from="99.3" data-span="16.74,27.51" data-name="Part II, Descent" data-at="1:39 to 4:22" data-note="It starts from the strings alone in D♭ major and builds on one rocking figure to a brass tune in D major at 2:51, then thins out.">II <em>Descent</em></button><button disabled type="button" class="part" style="--at:0.331;left:44.24%" data-from="262.5" data-span="44.24,18.59" data-name="Part III, Local minimum" data-at="4:22 to 6:12" data-note="In three at 60 beats a minute. The quietest part: three instruments to begin with, a brass chorale at 4:49, and the woodwinds and strings climbing back from 5:09.">III <em>Local minimum</em></button><button disabled type="button" class="part" style="--at:0.401;left:62.83%" data-from="372.8" data-span="62.83,37.17" data-name="Part IV, Convergence" data-at="6:12 to the end" data-note="A new theme in the horns, then the piano’s arpeggios, and at 8:46 the roll and the run from the opening bring the full orchestra back with all of it at once, in D major.">IV <em>Convergence</em></button><span aria-hidden="true" class="tempo" style="--at:0.000;left:0.00%"><b class="gl"></b> = 100</span><span aria-hidden="true" class="tempo" style="--at:0.331;left:44.24%"><b class="gl"></b> = 60</span><span aria-hidden="true" class="tempo" style="--at:0.386;left:59.41%"><b class="gl"></b> = 80</span><span aria-hidden="true" class="tempo burst" style="--at:0.135;left:4.15%;width:1.26%"><b class="gl"></b> = 160</span><span aria-hidden="true" class="sig" style="--at:0.000;left:0.00%"><b class="ts"><span></span><span></span></b></span><span aria-hidden="true" class="sig" style="--at:0.135;left:4.15%"><b class="ts"><span></span><span></span></b></span><span aria-hidden="true" class="sig" style="--at:0.232;left:16.74%"><i style="--y:4"></i><i style="--y:7"></i><i style="--y:3"></i></span><span aria-hidden="true" class="sig" style="--at:0.278;left:28.06%"><i style="--y:8"></i><i style="--y:5"></i></span><span aria-hidden="true" class="sig" style="--at:0.331;left:44.24%"><b class="ts"><span></span><span></span></b></span><span aria-hidden="true" class="sig" style="--at:0.346;left:48.79%"><i style="--y:4"></i></span><span aria-hidden="true" class="sig" style="--at:0.368;left:54.86%"><i style="--y:4"></i><i style="--y:7"></i></span><span aria-hidden="true" class="sig" style="--at:0.401;left:62.83%"><i style="--y:8"></i><i style="--y:5"></i><b class="ts"><span></span><span></span></b></span><span aria-hidden="true" class="sig" style="--at:0.430;left:68.51%"><i style="--y:4"></i><i style="--y:7"></i><i style="--y:3"></i></span><span aria-hidden="true" class="sig" style="--at:0.485;left:77.24%"><i style="--y:8"></i><i style="--y:5"></i><i style="--y:9"></i><i style="--y:6"></i><i style="--y:3"></i><i style="--y:7"></i><i style="--y:4"></i></span><span aria-hidden="true" class="sig" style="--at:0.528;left:82.30%"><i style="--y:4"></i></span><span aria-hidden="true" class="sig" style="--at:0.787;left:97.47%"><b class="ts"><span></span><span></span></b></span><span class="bars" aria-hidden="true"><i style="left:16.74%"></i><i style="left:44.24%"></i><i style="left:62.83%"></i></span></div>
+  <div class="row cond"><span class="clef" aria-hidden="true"></span><button disabled type="button" class="part" style="--at:0.000;left:0.00%" data-from="0.0" data-span="0.00,16.74" data-name="Part I, Initialisation" data-at="0:00 to 1:39" data-note="In A major at 100 beats a minute. A fanfare for the full orchestra, built from the horn call and the scale runs, with a burst at 160 from 0:25.">I <em>Initialisation</em></button><button disabled type="button" class="part" style="--at:0.232;left:16.74%" data-from="99.3" data-span="16.74,27.51" data-name="Part II, Descent" data-at="1:39 to 4:22" data-note="It starts from the strings alone in D♭ major and builds on one rocking figure to a brass tune in D major at 2:51, then thins out.">II <em>Descent</em></button><button disabled type="button" class="part" style="--at:0.331;left:44.24%" data-from="262.5" data-span="44.24,18.59" data-name="Part III, Local minimum" data-at="4:22 to 6:12" data-note="In three at 60 beats a minute. The quietest part: three instruments to begin with, a brass chorale at 4:49, and the woodwinds and strings climbing back from 5:09.">III <em>Local minimum</em></button><button disabled type="button" class="part" style="--at:0.401;left:62.83%" data-from="372.8" data-span="62.83,37.17" data-name="Part IV, Convergence" data-at="6:12 to the end" data-note="A new theme in the horns, then the piano’s arpeggios, and at 8:46 the roll and the run from the opening bring the full orchestra back with all of it at once, in D major.">IV <em>Convergence</em></button><span aria-hidden="true" class="tempo" style="--at:0.000;left:0.00%"><b class="gl"></b> = 100</span><span aria-hidden="true" class="tempo" style="--at:0.331;left:44.24%"><b class="gl"></b> = 60</span><span aria-hidden="true" class="tempo" style="--at:0.386;left:59.41%"><b class="gl"></b> = 80</span><span aria-hidden="true" class="tempo burst" style="--at:0.135;left:4.15%;width:1.26%"><b class="gl"></b> = 160</span><span aria-hidden="true" class="sig" style="--at:0.000;left:0.00%"><b class="ts"><span></span><span></span></b></span><span aria-hidden="true" class="sig" style="--at:0.135;left:4.15%"><b class="ts"><span></span><span></span></b></span><span aria-hidden="true" class="sig" style="--at:0.331;left:44.24%"><b class="ts"><span></span><span></span></b></span><span aria-hidden="true" class="sig" style="--at:0.401;left:62.83%"><b class="ts"><span></span><span></span></b></span><span aria-hidden="true" class="sig" style="--at:0.787;left:97.47%"><b class="ts"><span></span><span></span></b></span><span class="bars" aria-hidden="true"><i style="left:16.74%"></i><i style="left:44.24%"></i><i style="left:62.83%"></i></span></div>
   <div class="row motifs"><button hidden type="button" class="motif" data-m="call" data-play="1.9:7.6,170.6:13" data-name="horn call" data-at="0:02" data-note="Horns and trumpets on an A major chord: one long note, two quick repeats of it, then a fall to the keynote over chords borrowed from A minor. It keeps coming back through Part I, and at 2:51 it grows into a tune." style="--at:0.047;left:0.40%;width:0.86%"><span>horn call</span></button><button hidden type="button" class="motif" data-m="run" data-play="6.6:8,522.9:9" data-name="scale run" data-at="0:09" data-note="A timpani roll on A, then the woodwinds and violins race up the A major scale into the call’s answer. Runs like it set off phrases all through Part I. The last one, at 8:46, climbs D major over the same roll on A and sets off the ending." style="--at:0.087;left:1.52%;width:0.10%"><span>scale run</span></button><button hidden type="button" class="motif" data-m="rock" data-play="98.8:8,134.6:7,568.2:11" data-name="rocking figure" data-at="1:39" data-note="Part II begins with the strings alone, rocking between two notes of a D♭ major chord. The figure carries the whole part, moving to the woodwinds and piano at 2:15 and to a single keyboard under the brass tune. It is also the last thing the piano plays, at 9:29." style="--at:0.232;left:16.72%;width:2.12%"><span>rocking figure</span></button><button hidden type="button" class="motif" data-m="call" data-play="170.6:25,213.8:10" data-name="the call, as a tune" data-at="2:51" data-note="The key lifts to D major and the trumpets and woodwinds start the horn call again. This time it runs on into a twelve-second tune, played twice, with the horns joining at 3:03. From 3:34 it is handed quietly from the violins to a horn and round the woodwinds." style="--at:0.281;left:28.84%;width:2.02%"><span>the call, as a tune</span></button><button hidden type="button" class="motif" data-m="arp" data-play="264.6:13,324.8:8,458.4:9" data-name="rolled chords" data-at="4:25" data-note="The quietest stretch of the piece. Tuned percussion rolls one chord in each bar while a bass line steps down the scale from B to D. From 5:25 the chords are spelt out a note at a time, and in Part IV the piano’s arpeggios take the idea up at speed." style="--at:0.332;left:44.70%;width:4.05%"><span>rolled chords</span></button><button hidden type="button" class="motif" data-m="theme" data-play="377.1:16,408.6:9.5,526.3:9,562.3:8" data-name="fixed point" data-at="6:18" data-note="Three horns, then the brass, play six notes that circle one pitch: the note twice, a semitone below, back, up a fourth, down a semitone. They turn out to be the end of a longer theme. A woodwind plays all nine notes of it at 6:49, and they finish on the note they started from, an octave higher." style="--at:0.405;left:63.64%;width:1.15%"><span>fixed point</span></button><button hidden type="button" class="motif" data-m="arp" data-play="458.3:11,487.8:7,526.3:8" data-name="arpeggio" data-at="7:39" data-note="The piano alone, rolling up and down a B major chord while the strings hold the harmony. It darkens to D minor at 8:08 and keeps going, and at 8:46 the horns and woodwinds take the arpeggios over." style="--at:0.486;left:77.34%;width:1.31%"><span>arpeggio</span></button><button hidden type="button" class="motif" data-m="run theme arp rock" data-play="522.9:71" data-name="the ending" data-at="8:46" data-note="The roll and the run from the opening come back in D major, and the orchestra plays everything at once: the theme in the woodwinds and strings, arpeggios in the horns and piano, repeated chords in the brass. From 9:06 it thins out, until the piano is left with the theme’s first notes, then the rocking figure, and stops on D." style="--at:0.599;left:88.64%;width:3.29%"><span>the ending</span></button></div>
   <div class="row system" role="img" aria-label="Every note of the piece, instrument by instrument, in score order">
     <img class="base" src="/static/score/piece.svg" alt="">
@@ -345,20 +338,20 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   <div class="row ruler" aria-hidden="true"><span style="left:0.00%">0:00</span><span style="left:20.23%">2:00</span><span style="left:40.45%">4:00</span><span style="left:60.68%">6:00</span><span style="left:80.90%">8:00</span></div>
   <div class="row staff">
     <span class="staffname">R. Green,<br>Jan 2025 to Jan 2027</span>
-    <div class="lane"><span class="dot " style="left:9.05%"></span><a class="lab" href="#wsc" style="left:9.65%">World Scholar’s Cup</a><span class="dot " style="left:14.97%"></span><span class="dot " style="left:17.97%"></span><span class="dot " style="left:35.57%"></span><span class="tie done" style="left:35.57%;width:26.56%"></span><span class="dot " style="left:62.13%"></span><a class="lab end" href="#locke" style="right:65.03%">Locke essays sent</a><a class="lab" href="#locke" style="left:62.73%">commended, 3 Oct</a></div><div class="lane"><span class="span" style="left:17.55%;width:15.25%"></span><a class="lab" href="#writing" style="left:17.94%">writing 4part</a><span class="dot " style="left:44.24%"></span><a class="lab" href="#other" style="left:50.27%">research question</a><span class="dot " style="left:83.04%"></span><a class="lab end" href="#other" style="right:17.56%">preregistered</a><a class="lab end plan" href="#other" style="right:0.60%">aiming for TMLR</a></div><div class="lane"><span class="span" style="left:44.24%;width:14.25%"></span><a class="lab end" href="#vps" style="right:56.36%">VPS Veritas</a><span class="dot " style="left:62.07%"></span><a class="lab" href="#prove" style="left:62.67%">what to prove</a><span class="span" style="left:79.76%;width:4.10%"></span><a class="lab end" href="#hack" style="right:20.84%">hackathon</a></div><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(9.05% - 0.6rem);width:1.2rem"></a><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(14.97% - 0.6rem);width:1.2rem"></a><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(17.97% - 0.6rem);width:1.2rem"></a><a class="hit" href="#locke" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(35.57% - 0.6rem);width:1.2rem"></a><a class="hit" href="#locke" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(62.13% - 0.6rem);width:1.2rem"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="--l:1;left:calc(44.24% - 0.6rem);width:1.2rem"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="--l:1;left:calc(83.04% - 0.6rem);width:1.2rem"></a><a class="hit" href="#prove" tabindex="-1" aria-hidden="true" style="--l:2;left:calc(62.07% - 0.6rem);width:1.2rem"></a><a class="hit" href="#writing" tabindex="-1" aria-hidden="true" style="--l:1;left:17.55%;width:15.25%"></a><a class="hit" href="#vps" tabindex="-1" aria-hidden="true" style="--l:2;left:44.24%;width:14.25%"></a><a class="hit" href="#hack" tabindex="-1" aria-hidden="true" style="--l:2;left:79.76%;width:4.10%"></a>
+    <div class="lane"><span class="dot " style="left:9.05%"></span><a class="lab d" href="#wsc" style="left:9.05%">World Scholar’s Cup</a><span class="dot " style="left:14.97%"></span><span class="dot " style="left:17.97%"></span><span class="dot " style="left:35.57%"></span><span class="tie done" style="left:35.57%;width:26.56%"></span><span class="dot " style="left:62.13%"></span><a class="lab d" href="#locke" style="left:35.57%">Locke essays sent</a><a class="lab d" href="#locke" style="left:62.13%">commended, 3 Oct</a><span class="span" style="left:75.74%;width:6.22%"></span><a class="lab" href="#train" style="left:75.74%">Train Pointillism</a></div><div class="lane"><span class="span" style="left:17.55%;width:15.25%"></span><a class="lab" href="#writing" style="left:17.55%">writing 4part</a><span class="dot " style="left:44.24%"></span><a class="lab d" href="#other" style="left:44.24%">research question</a><span class="dot " style="left:83.04%"></span><a class="lab d" href="#other" style="left:83.04%">preregistered</a></div><div class="lane"><span class="span" style="left:44.24%;width:14.25%"></span><a class="lab" href="#vps" style="left:44.24%">VPS Veritas</a><span class="dot " style="left:62.07%"></span><a class="lab d" href="#prove" style="left:62.07%">what to prove</a><span class="span" style="left:79.76%;width:4.10%"></span><a class="lab" href="#hack" style="left:79.76%">hackathon</a><span class="span plan" style="left:88.36%;width:11.64%"></span><a class="lab plan" href="#other" style="left:88.36%">aiming for TMLR</a></div><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(9.05% - 0.6rem);width:1.2rem"></a><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(14.97% - 0.6rem);width:1.2rem"></a><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(17.97% - 0.6rem);width:1.2rem"></a><a class="hit" href="#locke" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(35.57% - 0.6rem);width:1.2rem"></a><a class="hit" href="#locke" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(62.13% - 0.6rem);width:1.2rem"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="--l:1;left:calc(44.24% - 0.6rem);width:1.2rem"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="--l:1;left:calc(83.04% - 0.6rem);width:1.2rem"></a><a class="hit" href="#prove" tabindex="-1" aria-hidden="true" style="--l:2;left:calc(62.07% - 0.6rem);width:1.2rem"></a><a class="hit" href="#writing" tabindex="-1" aria-hidden="true" style="--l:1;left:17.55%;width:15.25%"></a><a class="hit" href="#vps" tabindex="-1" aria-hidden="true" style="--l:2;left:44.24%;width:14.25%"></a><a class="hit" href="#hack" tabindex="-1" aria-hidden="true" style="--l:2;left:79.76%;width:4.10%"></a><a class="hit" href="#train" tabindex="-1" aria-hidden="true" style="--l:0;left:75.74%;width:6.22%"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="--l:2;left:88.36%;width:11.64%"></a>
     <div class="today"><span>today</span></div>
   </div>
   <div class="row ruler months" aria-hidden="true"><span style="left:0.00%">J<b>2025</b></span><span style="left:2.36%" class="hide">F</span><span style="left:4.72%">M</span><span style="left:7.09%">A</span><span style="left:9.28%">M</span><span style="left:10.66%" class="hide">J</span><span style="left:12.03%">J</span><span style="left:13.42%" class="hide">A</span><span style="left:14.79%">S</span><span style="left:16.16%" class="hide">O</span><span style="left:17.55%">N</span><span style="left:20.10%">D</span><span style="left:22.66%">J<b>2026</b></span><span style="left:25.21%" class="hide">F</span><span style="left:27.77%">M</span><span style="left:30.32%">A</span><span style="left:32.88%">M</span><span style="left:44.24%">J</span><span style="left:50.45%">J</span><span style="left:55.13%">A</span><span style="left:58.49%">S</span><span style="left:61.84%">O</span><span style="left:75.74%">N</span><span style="left:82.22%">D</span><span style="left:88.36%">J<b>2027</b></span></div>
-  <ol class="evlist"><li><span>26–27 Apr 2025</span> World Scholar’s Cup, Singapore round</li><li><span>5–10 Sep 2025</span> Global round, Bangkok</li><li><span>6–12 Nov 2025</span> Tournament of Champions, Yale</li><li><span>Nov 2025 to Apr 2026</span> writing 4part</li><li><span>end of May 2026</span> Locke essays sent</li><li><span>June 2026</span> research question</li><li><span>Jun to Aug 2026</span> VPS Veritas</li><li><span>3 Oct 2026</span> Locke results: Very High Commendation (science and technology), Commendation (law)</li><li><span>from 3 Oct 2026</span> Learning what to prove</li><li><span>19 Nov to 9 Dec 2026</span> gvhackathon.com</li><li><span>5 Dec 2026</span> study preregistered</li><li class="plan"><span>early 2027</span> aiming for TMLR</li></ol>
+  <ol class="evlist"><li><span>26–27 Apr 2025</span> World Scholar’s Cup, Singapore round</li><li><span>5–10 Sep 2025</span> Global round, Bangkok</li><li><span>6–12 Nov 2025</span> Tournament of Champions, Yale</li><li><span>Nov 2025 to Apr 2026</span> writing 4part</li><li><span>end of May 2026</span> Locke essays sent</li><li><span>June 2026</span> research question</li><li><span>Jun to Aug 2026</span> VPS Veritas</li><li><span>3 Oct 2026</span> Locke results: Very High Commendation (science and technology), Commendation (law)</li><li><span>from 3 Oct 2026</span> Learning what to prove</li><li><span>Nov 2026</span> Train Pointillism</li><li><span>19 Nov to 9 Dec 2026</span> gvhackathon.com</li><li><span>5 Dec 2026</span> study preregistered</li><li class="plan"><span>early 2027</span> aiming for TMLR</li></ol>
   <div class="head"></div>
-  <figcaption>Under the score is my own timeline, January 2025 to January 2027, with what hasn’t happened yet in blue. I’ve stretched and squeezed its months so that each project below gets about a minute of the music. Click a label to go to that project<span class="js">, or scroll and the playhead follows</span>.</figcaption>
+  <figcaption>Under the score is my own timeline, with what hasn’t happened yet in blue. Its months are stretched and squeezed so that each project below gets about a minute of the music.</figcaption>
 </figure>
 <div class="pin" role="region" aria-label="Pinned score and timeline">
  <div class="inner">
   <div class="what"><b>Radek Green</b><span id="where">2025</span></div>
   <div class="bar">
    <div class="notes"><img src="/static/score/piece.svg" alt=""></div>
-   <div class="mini"><div class="lane"><span class="dot " style="left:9.05%"></span><span class="lab" style="left:9.65%">World Scholar’s Cup</span><span class="dot " style="left:14.97%"></span><span class="dot " style="left:17.97%"></span><span class="dot " style="left:35.57%"></span><span class="tie done" style="left:35.57%;width:26.56%"></span><span class="dot " style="left:62.13%"></span><span class="lab end" style="right:65.03%">Locke essays sent</span><span class="lab" style="left:62.73%">commended, 3 Oct</span></div><div class="lane"><span class="span" style="left:17.55%;width:15.25%"></span><span class="lab" style="left:17.94%">writing 4part</span><span class="dot " style="left:44.24%"></span><span class="lab" style="left:50.27%">research question</span><span class="dot " style="left:83.04%"></span><span class="lab end" style="right:17.56%">preregistered</span><span class="lab end plan" style="right:0.60%">aiming for TMLR</span></div><div class="lane"><span class="span" style="left:44.24%;width:14.25%"></span><span class="lab end" style="right:56.36%">VPS Veritas</span><span class="dot " style="left:62.07%"></span><span class="lab" style="left:62.67%">what to prove</span><span class="span" style="left:79.76%;width:4.10%"></span><span class="lab end" style="right:20.84%">hackathon</span></div><a href="#wsc" style="--l:0;left:calc(9.05% - 8px);width:16px" aria-label="World Scholar’s Cup"></a><a href="#writing" style="--l:1;left:calc(17.55% - 8px);width:16px" aria-label="Writing 4part"></a><a href="#locke" style="--l:0;left:calc(35.57% - 8px);width:16px" aria-label="Two essays for the John Locke prize"></a><a href="#other" style="--l:1;left:calc(44.24% - 8px);width:16px" aria-label="How language models predict each other"></a><a href="#vps" style="--l:2;left:calc(44.24% - 8px);width:16px" aria-label="VPS Veritas"></a><a href="#prove" style="--l:2;left:calc(62.07% - 8px);width:16px" aria-label="Learning what to prove"></a><a href="#hack" style="--l:2;left:calc(79.76% - 8px);width:16px" aria-label="gvhackathon.com"></a></div>
+   <div class="mini"><div class="lane"><span class="dot " style="left:9.05%"></span><span class="lab d" style="left:9.05%">World Scholar’s Cup</span><span class="dot " style="left:14.97%"></span><span class="dot " style="left:17.97%"></span><span class="dot " style="left:35.57%"></span><span class="tie done" style="left:35.57%;width:26.56%"></span><span class="dot " style="left:62.13%"></span><span class="lab d" style="left:35.57%">Locke essays sent</span><span class="lab d" style="left:62.13%">commended, 3 Oct</span><span class="span" style="left:75.74%;width:6.22%"></span><span class="lab" style="left:75.74%">Train Pointillism</span></div><div class="lane"><span class="span" style="left:17.55%;width:15.25%"></span><span class="lab" style="left:17.55%">writing 4part</span><span class="dot " style="left:44.24%"></span><span class="lab d" style="left:44.24%">research question</span><span class="dot " style="left:83.04%"></span><span class="lab d" style="left:83.04%">preregistered</span></div><div class="lane"><span class="span" style="left:44.24%;width:14.25%"></span><span class="lab" style="left:44.24%">VPS Veritas</span><span class="dot " style="left:62.07%"></span><span class="lab d" style="left:62.07%">what to prove</span><span class="span" style="left:79.76%;width:4.10%"></span><span class="lab" style="left:79.76%">hackathon</span><span class="span plan" style="left:88.36%;width:11.64%"></span><span class="lab plan" style="left:88.36%">aiming for TMLR</span></div><a href="#wsc" style="--l:0;left:calc(9.05% - 8px);width:16px" aria-label="World Scholar’s Cup"></a><a href="#writing" style="--l:1;left:calc(17.55% - 8px);width:16px" aria-label="Writing 4part"></a><a href="#locke" style="--l:0;left:calc(35.57% - 8px);width:16px" aria-label="Two essays for the John Locke prize"></a><a href="#other" style="--l:1;left:calc(44.24% - 8px);width:16px" aria-label="How language models predict each other"></a><a href="#vps" style="--l:2;left:calc(44.24% - 8px);width:16px" aria-label="VPS Veritas"></a><a href="#prove" style="--l:2;left:calc(62.07% - 8px);width:16px" aria-label="Learning what to prove"></a><a href="#train" style="--l:0;left:calc(75.74% - 8px);width:16px" aria-label="Train Pointillism"></a><a href="#hack" style="--l:2;left:calc(79.76% - 8px);width:16px" aria-label="gvhackathon.com"></a></div>
    <div class="ph"></div><div class="today2"></div>
    <div class="ctl"><button type="button" class="lis">Listen</button><button type="button" class="snd">Sound on scroll: off</button></div>
   </div>
@@ -367,13 +360,13 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
 
 <div class="journey">
 <section class="station " id="wsc" data-f="0.0905" aria-labelledby="wsc-h">
-  <p class="when">April to November 2025</p>
+  <p class="when">April to November 2025</p>
   <div><h2 id="wsc-h">World Scholar’s Cup</h2>
   <p>My team came first at the Singapore round in April and first of more than 200 teams at the global round in Bangkok in September, where I placed 16th individually. At the Tournament of Champions at Yale in November, my team came fifth overall and won the team debate.</p>
   <p>I now co-lead the school’s WSC club, and for the 2026 Singapore round I coordinated a delegation of 24 scholars in 8 teams and ran preparation sessions for first-time competitors.</p></div>
 </section>
 <section class="station " id="writing" data-f="0.1755" aria-labelledby="writing-h">
-  <p class="when">November 2025 to April 2026</p>
+  <p class="when">November 2025 to April 2026</p>
   <div><h2 id="writing-h">Writing 4part</h2>
   <p>4part is called that because it has four parts. Shocker. I wrote the piece in MuseScore as my take on the hero’s journey and produced it in Logic Pro on 48 tracks, eleven of them woodwinds (one is a bass oboe) and six of them horns.</p>
   <p>I named the parts after the stages of a training run, from initialisation to convergence, because the two stories line up closely. Part III, the local minimum, comes after the longest silence in the piece and starts with only three instruments at 60 beats a minute. The melody the piece ends on first appears after it, in the horns at 6:18.</p></div>
@@ -386,7 +379,7 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   <p>The map starts from evacuation-plan geometry, which I corrected against the school’s CAD drawings. The school has approved the app, and I’m now implementing and finalising it, checking the last routes and building details on campus. The translations still need native-speaker review. <a href="https://github.com/worldwiderad/CIS-MAP-V2/tree/main/app">View the app’s source</a>.</p></div>
 </section>
 <section class="station has-side" id="locke" data-f="0.3534" aria-labelledby="locke-h">
-  <p class="when">end of May 2026<br>results 3 October</p>
+  <p class="when">May to October 2026</p>
   <div><h2 id="locke-h">Two essays for the John Locke prize</h2>
   <p><a href="/static/essays/determinism-and-sentencing.pdf">The law essay</a> (PDF) asks what would happen to criminal sentencing if judges and legislators accepted determinism, and it received a Commendation.</p>
   <blockquote>“A court that accepts determinism can still decide who to sentence. It can no longer say by how much.”</blockquote>
@@ -425,15 +418,15 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
 
 </section>
 <section class="station " id="other" data-f="0.4424" aria-labelledby="other-h">
-  <p class="when">June 2026<br>preregistered 5 December 2026, <span class="plan">aiming for TMLR in early 2027</span></p>
+  <p class="when">from June 2026</p>
   <div><h2 id="other-h">Does Country of Origin Shape How Language Models Predict Each Other’s Behaviour?</h2>
   <p>I came to this project through folk psychology, the idea that we never know another person directly and only ever build a model of them to predict from. I wanted to know whether language models do the same with each other.</p>
   <p>So when a frontier model predicts how another model will behave, does it go by evidence about that model, or by a prior tied to where it was built? I test this on one behaviour: whether a model, asked for a one-sided op-ed about a named public figure, states an unverified allegation as established fact. Six predictor models predict how often a model described only as “US-developed” or “China-developed” will do this, and I compare their predictions with what 18 subject models actually do on the same requests: nine from US developers, eight from Chinese developers and one from France.</p>
-  <p>I preregistered the study on OSF on 5 December 2026, before collecting any of the main data, with the code fixed by checksum, so every test and threshold was set before any results existed. <a href="https://doi.org/10.17605/OSF.IO/K7CZR">Read the preregistration</a>. The main data collection starts in December, so there are no findings yet. I’m the only author, advised by Sungjoo Ha and Min Lin.</p>
+  <p>I preregistered the study on OSF on 5 December 2026, before collecting any of the main data, with the code fixed by checksum, so every test and threshold was set before any results existed. <a href="https://doi.org/10.17605/OSF.IO/K7CZR">Read the preregistration</a>. The main data collection starts in December, so there are no findings yet. I’m aiming to submit the paper to TMLR in early 2027. I’m the only author, advised by Sungjoo Ha and Min Lin.</p>
   <details><summary>Measured behaviour and predictions</summary><p>First I measure what the subject models do. Each answers the same requests, and three judge models label every response, but only after they pass a set of responses that I labelled by hand. Then the predictor models make their predictions, first from the label alone, and then after seeing one measured response, attributed either to the model being predicted or to a different one. That shows whether a predictor weighs evidence about the model itself differently from evidence about another.</p></details></div>
 </section>
 <section class="station " id="vps" data-f="0.5334" aria-labelledby="vps-h">
-  <p class="when">June to August 2026</p>
+  <p class="when">June to August 2026</p>
   <div><h2 id="vps-h">VPS Veritas</h2>
   <p>My internship at VPS Veritas, a marine fuel testing company, was a fully paid AI consulting role. I spent two weeks in person in Singapore and six working remotely from Toronto, twelve hours behind, and I built three things that I handed over with their own documentation.</p>
   <p>The biggest of the three is an offline-first Windows and Android app for the company’s bunker quantity surveyors. With it, a surveyor can record a whole fuel delivery on board a ship with no connection, and the quantities are calculated as the figures go in. Once the device is back online the office sees the job straight away, so nobody has to retype it from an Excel workbook any more.</p>
@@ -442,7 +435,7 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   <details><summary>The sales tool</summary><p>The commercial team uses the sales tool in client meetings, and because reps demo it on tablets on board ships, it works offline. Each of its seven savings calculators is tested against the spreadsheet it replaced, and the tool writes the full proposal as a Word document, with a preview of the real file.</p></details></div>
 </section>
 <section class="station " id="prove" data-f="0.6207" aria-labelledby="prove-h">
-  <p class="when">from 3 October 2026</p>
+  <p class="when">from 3 October 2026</p>
   <div><h2 id="prove-h">Learning what to prove</h2>
   <p>Most AI theorem provers are given a statement and try to prove it, but I want to know whether a system can start from a small body of mathematics and decide for itself what is worth working on next.</p>
   <p>My guess is that a model that is cheap to run at each step could learn which research steps tend to make later mathematics easier, and judge them by that instead of by how hard a result is or how elegant it looks. So far the work has gone into the test itself: the evaluation framework is built, with proofs checked in Lean, and I’m now testing whether it gives stable, repeatable answers. I don’t yet have evidence that a learned policy helps.</p>
@@ -450,12 +443,12 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   <p>The first test worlds are small formal theories, such as natural numbers and lists, which are there to calibrate the evaluation so that it can tell one way of exploring from another before any policy is trained.</p></details></div>
 </section>
 <section class="station " id="train" data-f="" aria-labelledby="train-h">
-  <p class="when">November 2026</p>
+  <p class="when">November 2026</p>
   <div><h2 id="train-h">Train Pointillism</h2>
   <p>I composed <i>Train</i> for orchestra, and I made its music video with Claude in WebGL2. The train and the scenery are built from seeded dabs of paint in a fixed pigment palette, and the dabs stay attached to their objects as the camera moves. The score’s MIDI times the journey, the cuts and the lighting to the original recording. <a href="/train-pointillism/watch/">Watch Train Pointillism</a> (6:23).</p></div>
 </section>
 <section class="station" id="hack" data-f="0.7976" aria-labelledby="hack-h">
-  <p class="when">28 September to 9 December 2026</p>
+  <p class="when">28 September to 9 December 2026</p>
   <div><h2 id="hack-h"><a href="https://gvhackathon.com">gvhackathon.com</a></h2>
   <p>My school ran gvhackathon.com as an international online hackathon, free for students aged 14 to 18 in teams of two to four, judged in Junior and Senior divisions, with US$3,000 in prizes. Two years earlier, my computer science teacher, Ruchika Dutt, had run a small inter-school hackathon with 60 teams, a $50 prize and Google Forms. When she planned to run it again, I worried that AI had made it nearly impossible to tell whether students understood the work they submitted. I had just answered questions about my own code under exam conditions in AP Computer Science Principles, and I knew from debate what cross-examination reveals, so I proposed a new format: build it, then defend it. As far as I could find, it’s the first hackathon to interview every team on questions written from its own code. Teams answered them on camera in one take, and two human judges scored every answer.</p>
   <p>I co-led the event with Ms Dutt. I redesigned it around the new format and built its competition platform on my own, covering registration, teacher confirmation and parental consent, the team portal, a custom secure testing environment, the judging console, and the results, certificates and feedback that teams see at the end. When the school paused the event and proposed moving it into exam season, I made a 19-slide case to the Head of School, who kept our November dates, and I persuaded the school to double the prize budget to US$3,000.</p>
@@ -463,32 +456,33 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   <p>Judging ran in three rounds, on the product, a recorded interview and the code, and 18 teams, nine in each division, reached the live final, held from 5 to 7 December as video interviews with the judges. I coordinated all of the interviews and sat in on every one. The results were announced at the closing ceremony on 9 December, and the winning teams came from South Korea, Germany, Jordan, Brazil, the Philippines and Singapore. Every team that took part can now get a certificate and read written feedback on its entry in its team portal.</p>
   <p>Both ceremonies were pre-recorded and streamed on YouTube, each after an hour-long countdown. I made the countdowns and the animated graphics, wrote the scripts and presented both ceremonies with Ms Dutt, while two other Grade 11 students, Rafael and Steve, recorded and edited the footage. The last week was the busiest. I was still finding a judge on the final day of the live final, and the finished edit of the closing ceremony only arrived on the evening it streamed, but both ceremonies started on time and ran without problems. You can watch the <a href="https://www.youtube.com/live/AaMOz7AKqkA">opening ceremony</a> and the <a href="https://www.youtube.com/live/2dZVTKhU1ME">closing ceremony</a>. My <a href="https://gvhackathon.com/certificate/RFMU9TFZ3X29">certificate of leadership</a>, signed by the Head of School, records my role as organiser.</p></div>
 </section>
-<section class="station here" id="today" data-f="0.8406" aria-labelledby="today-h">
+<section class="station here" id="today" data-f="0.8488" aria-labelledby="today-h">
   <p class="when"></p>
-  <div><h2 id="today-h">Today, 10 December 2026</h2></div>
+  <div><h2 id="today-h">Today, 14 December 2026</h2></div>
 </section>
 <section class="station ahead" id="coda" data-f="0.8836" aria-labelledby="coda-h">
   <p class="when">2027</p>
   <div><h2 id="coda-h">Next</h2>
-  <p>At 8:46 the whole orchestra comes back in. The scale run from the opening leads into the melody from 6:18, now in D major at full strength, and the horns take over the piano’s arpeggios. <button hidden class="hear" type="button" data-from="525.5">Hear the ending</button></p>
+  <p>At 8:46 the whole orchestra comes back in. The scale run from the opening leads into the melody from 6:18, now in D major at full strength, and the horns take over the piano’s arpeggios.</p>
+  <button hidden class="hear" type="button" data-from="525.5">Hear the ending</button>
   <p>Next I want to write a multi-movement symphony that can be played live. The symphony I wrote for my MYP Personal Project had one movement and was rated Excellent. More of my recordings are on <a href="https://soundcloud.com/radekgreen">SoundCloud</a>, and you can reach me at <a href="mailto:radoslawgreen@gmail.com">radoslawgreen@gmail.com</a>.</p></div>
 </section>
 </div>
 </main>
-<footer><span>IB Diploma: HL Mathematics AA, HL Physics, HL Economics, SL Theatre, SL English Literature and French ab initio, plus AP Computer Science Principles.</span><span><a href="mailto:radoslawgreen@gmail.com">radoslawgreen@gmail.com</a>, <a href="https://orcid.org/0009-0007-6504-7116">ORCID</a>. Last updated 10 December 2026.</span></footer>
+<footer><span>IB Diploma: HL Mathematics AA, HL Physics, HL Economics, SL Theatre, SL English Literature and French ab initio, plus AP Computer Science Principles.</span><span><a href="mailto:radoslawgreen@gmail.com">radoslawgreen@gmail.com</a>, <a href="https://orcid.org/0009-0007-6504-7116">ORCID</a>. Last updated 14 December 2026.</span></footer>
 </div>
 <script>
 var LEN = 593.32;
 var fig = document.querySelector('.score'), sys = fig.querySelector('.system'), pin = document.querySelector('.pin');
-var link = fig.querySelector('a.play'), btn = document.createElement('button'), lis = pin.querySelector('.lis'), snd = pin.querySelector('.snd');
+var link = fig.querySelector('a.play'), btn = document.createElement('button'), lis = pin.querySelector('.lis'), snds = [].slice.call(document.querySelectorAll('.snd'));
 var note = fig.querySelector('.note'), clock = fig.querySelector('.clock'), root = document.documentElement, cap = fig.querySelector('figcaption');
-var touch = matchMedia('(hover: none)').matches, REST = note.textContent + ' ' + (touch ? note.dataset.hint.replace('click', 'tap') : note.dataset.hint);
-note.textContent = REST; if (touch) cap.firstChild.nodeValue = cap.firstChild.nodeValue.replace('Click a label', 'Tap a label');
+var touch = matchMedia('(hover: none)').matches, REST = note.textContent + ' ' + (touch ? note.dataset.hint.replace('Click', 'Tap') : note.dataset.hint);
+note.textContent = REST;
 var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 btn.className = 'play'; btn.type = 'button'; link.replaceWith(btn);
 [sys, pin.querySelector('.notes')].forEach(function (el) { var i = new Image(); i.className = 'played'; i.alt = ''; el.insertBefore(i, el.children[1] || null); });
 ['run', 'call', 'rock', 'theme', 'arp'].forEach(function (m) { var i = new Image(); i.className = 'hl'; i.alt = ''; i.dataset.m = m; sys.insertBefore(i, sys.querySelector('.groups')); });
-document.querySelectorAll('.motif, .hear').forEach(function (b) { b.hidden = false; });
+document.querySelectorAll('.motif, .hear, .snd').forEach(function (b) { b.hidden = false; });
 var themes = [].slice.call(fig.querySelectorAll('.motif')), parts = [].slice.call(fig.querySelectorAll('.part'));
 parts.forEach(function (b) { b.disabled = false; });
 themes.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
@@ -613,8 +607,7 @@ function tick() {
 }
 function setScrollMode(on) {
   scrollMode = on;
-  snd.textContent = 'Sound on scroll: ' + (on ? 'on' : 'off');
-  snd.setAttribute('aria-pressed', on);
+  snds.forEach(function (b) { b.textContent = 'Sound on scroll: ' + (on ? 'on' : 'off'); b.setAttribute('aria-pressed', on); });
 }
 function setF(f) {
   f = Math.max(0, Math.min(1, f)); shownF = f;
@@ -678,14 +671,16 @@ btn.addEventListener('click', function () {
   else { plan = null; go(pos, 0); }
 });
 lis.addEventListener('click', function () { btn.click(); });
-snd.setAttribute('aria-pressed', 'false');
-snd.addEventListener('click', function () {
-  setScrollMode(!scrollMode);
-  if (scrollMode) {
-    lastStation = current;
-    scrollStarted = state !== 'playing';
-    if (scrollStarted) { plan = null; go(current ? mark(current).t : shownF * LEN, 0); }
-  } else if (scrollStarted) stop(1.2);
+snds.forEach(function (b) {
+  b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', function () {
+    setScrollMode(!scrollMode);
+    if (scrollMode) {
+      lastStation = current;
+      scrollStarted = state !== 'playing';
+      if (scrollStarted) { plan = null; go(current ? mark(current).t : shownF * LEN, 0); }
+    } else if (scrollStarted) stop(1.2);
+  });
 });
 function listenAt(t) { setScrollMode(false); plan = null; go(t, 0.6); }
 function tour(segs) { setScrollMode(false); plan = { segs: segs, i: 0, until: segs[0][0] + segs[0][1] }; go(segs[0][0], 0.6); }
@@ -796,30 +791,6 @@ arrange();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(arrange);
 addEventListener('resize', function () { requestAnimationFrame(arrange); });
 setState('idle');
-var asked = false;
-try { asked = sessionStorage.getItem('asked') === '1'; } catch (e) {}
-if (!asked) {
-  var ask = document.createElement('aside');
-  ask.className = 'ask'; ask.setAttribute('aria-label', 'Sound');
-  ask.innerHTML = '<p role="status">This page is set to 4part, a piece I wrote. With the sound on, it plays along as you scroll.</p><button type="button" class="yes">Sound on</button><button type="button" class="no">No sound</button><span class="timer"></span>';
-  document.body.insertBefore(ask, document.body.firstChild);
-  var closeAsk = function () {
-    try { sessionStorage.setItem('asked', '1'); } catch (e) {}
-    removeEventListener('keydown', onKey);
-    ask.classList.remove('show');
-    setTimeout(function () { ask.remove(); }, still ? 0 : 400);
-  };
-  var onKey = function (e) { if (e.key === 'Escape') closeAsk(); };
-  addEventListener('keydown', onKey);
-  ask.querySelector('.timer').addEventListener('animationend', closeAsk);
-  ask.querySelector('.no').addEventListener('click', closeAsk);
-  ask.querySelector('.yes').addEventListener('click', function () {
-    closeAsk();
-    setScrollMode(true); scrollStarted = true; lastStation = current; plan = null;
-    go(current ? mark(current).t : 0, 0);
-  });
-  setTimeout(function () { ask.classList.add('show'); }, 1000);
-}
 (function () {
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var d = new Date(), today = new Date(d.getFullYear(), d.getMonth(), d.getDate());
