@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" style="--now:84.88%">
+<html lang="en" style="--now:85.08%">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,7 +38,7 @@ header p { margin: 0.6rem 0 0; max-width: 40rem; }
 .links a { display: inline-block; margin-left: 1.1rem; }
 
 /* The first screen: a transport and a programme note, the score, and my timeline as one more staff under it. */
-.score { --m: 9.5rem; --sysh: clamp(14rem, calc(100vh - 41rem), 32rem); margin: 1.4rem 0 3rem; position: relative; }
+.score { --m: 9.5rem; --sysh: clamp(14rem, calc(100vh - 42.2rem), 32rem); margin: 1.4rem 0 3rem; position: relative; }
 .row { position: relative; margin-left: var(--m); }
 .top { position: relative; z-index: 2; background: #fff; display: grid; grid-template-columns: var(--m) minmax(0, 1fr); align-items: center; padding-bottom: 0.4rem; }
 .transport { display: contents; }
@@ -54,7 +54,7 @@ header p { margin: 0.6rem 0 0; max-width: 40rem; }
 .ttl .clock { margin-left: auto; color: #2340a8; font-variant-numeric: tabular-nums; }
 .ttl .snd { order: 1; align-self: center; margin-left: 0.3rem; font-size: 0.75rem; }
 .note { grid-column: 2; margin: 0.25rem 0 0; font-size: 0.9rem; line-height: 1.4; max-width: 70rem; min-height: 4.2em; }
-@media (min-width: 1560px) { .note { min-height: 2.8em; } .score { --sysh: clamp(14rem, calc(100vh - 39.6rem), 32rem); } } /* the notes fit two lines from here up */
+@media (min-width: 1560px) { .note { min-height: 2.8em; } .score { --sysh: clamp(14rem, calc(100vh - 40.8rem), 32rem); } } /* the notes fit two lines from here up */
 .note b { font-weight: 600; }
 .note .t { font-style: italic; color: #555; margin: 0 0.5em 0 0.35em; }
 
@@ -119,9 +119,9 @@ header p { margin: 0.6rem 0 0; max-width: 40rem; }
 .ruler.months .hide { visibility: hidden; }
 .ruler b { font-weight: 600; color: #000; margin-left: 0.2rem; }
 
-.staff { margin-top: 1.1rem; border-top: 1px solid #000; }
+.staff { --lh: 1.85rem; --hh: 0.85rem; margin-top: 1.1rem; border-top: 1px solid #000; }
 .staffname { position: absolute; right: calc(100% + 0.8rem); top: 0; width: 8.4rem; height: 100%; font-style: italic; font-size: 0.8rem; text-align: right; line-height: 1.2; border-right: 2px solid #000; padding: 0.35rem 0.5rem 0 0; box-sizing: border-box; }
-.lane { position: relative; height: 2.1rem; border-bottom: 1px solid #d2d2d2; font-size: 0.78rem; }
+.lane { position: relative; height: var(--lh, 1.85rem); border-bottom: 1px solid #d2d2d2; font-size: 0.78rem; }
 .lane > span, .lane > a { position: absolute; }
 .span { bottom: 0.3rem; height: 5px; background: #000; }
 .span.plan { background: #2340a8; }
@@ -132,11 +132,11 @@ header p { margin: 0.6rem 0 0; max-width: 40rem; }
 .tie.done { border-color: #000; }
 .tie { bottom: 0.45rem; height: 0.45rem; border: 1px solid #2340a8; border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
 .lab.d { margin-left: -5px; } /* over a dot: start at the dot's left edge */
-.lab { bottom: 1rem; white-space: nowrap; font-style: italic; z-index: 1; background: linear-gradient(#fff, #fff) 0 0.2em / 100% 1.15em no-repeat; }
+.lab { bottom: 0.85rem; line-height: 1.25; white-space: nowrap; font-style: italic; z-index: 1; background: linear-gradient(#fff, #fff) 0 0.05em / 100% 1.15em no-repeat; }
 a.lab { text-decoration-color: #999; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a.lab:hover, a.lab:focus-visible { color: #2340a8; text-decoration-color: currentColor; text-decoration-thickness: 1px; }
 a.lab.plan { text-decoration-color: currentColor; }
-.staff .hit { position: absolute; z-index: 1; top: calc(var(--l) * (2.1rem + 1px) + 1rem); height: 1.1rem; }
+.lane .hit { z-index: 1; bottom: 0; height: var(--hh); } /* a click area over a mark, in the mark's own row */
 .today { position: absolute; top: -0.2rem; bottom: -1.5rem; left: var(--now); border-left: 2px solid #2340a8; }
 .today span { position: absolute; top: -1.1rem; left: 0.3rem; font-size: 0.72rem; font-style: italic; color: #2340a8; white-space: nowrap; }
 .head { position: absolute; top: 0; bottom: 0; left: calc(var(--m) + (100% - var(--m)) * var(--f, 0)); border-left: 2px solid #2340a8; display: none; pointer-events: none; }
@@ -178,11 +178,11 @@ a.lab.plan { text-decoration-color: currentColor; }
 .pin .notes img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pin .notes .played { clip-path: inset(0 calc(100% - var(--f, 0) * 100%) 0 0); }
 .pin .mini { position: relative; border-top: 1px solid #000; margin-top: 0.25rem; }
-.pin .mini .lane { height: 0.55rem; border: 0; }
+.pin .mini .lane { height: 0.5rem; border: 0; }
 .pin .mini .lab, .pin .mini .tie { display: none; }
 .pin .mini .span { bottom: 0.1rem; height: 3px; }
 .pin .mini .dot { bottom: 0; width: 7px; height: 6px; margin-left: -3px; }
-.pin .mini a { position: absolute; top: calc(var(--l) * 33.33%); height: 33.33%; }
+.pin .mini a { position: absolute; top: calc(var(--l) * 25%); height: 25%; }
 .pin .ph, .pin .today2 { pointer-events: none; }
 .pin .ph { position: absolute; top: -0.2rem; bottom: 0; left: calc(var(--f, 0) * 100%); border-left: 2px solid #2340a8; }
 .pin .today2 { position: absolute; top: 3.3rem; bottom: 1.5rem; left: var(--now); border-left: 1px dashed #2340a8; }
@@ -225,7 +225,7 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   .page { padding-top: 1.4rem; }
   h1 { font-size: 3.4rem; }
   header p { margin-top: 0.4rem; }
-  .score { --sysh: clamp(12rem, calc(100vh - 38.3rem), 32rem); margin-top: 1rem; }
+  .score { --sysh: clamp(12rem, calc(100vh - 39.5rem), 32rem); margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .score *, .score *::after { animation: none !important; transition: none !important; }
@@ -259,7 +259,7 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   .groups span::after { content: attr(data-s); font-size: 0.6rem; font-style: italic; line-height: 1.35; padding: 0 0.25rem; background: rgba(255, 255, 255, 0.92); }
   .probe { display: none !important; }
   .staffname { position: static; width: auto; height: auto; border: 0; text-align: left; padding: 0.3rem 0 0.2rem; display: block; }
-  .lane { height: 1.1rem; }
+  .staff { --lh: 1.1rem; --hh: 1.1rem; }
   .score .lab { display: none; }
   .today span { display: none; }
   .ruler { font-size: 0.62rem; }
@@ -271,7 +271,7 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   .pin .notes { height: 2.2rem; }
   .pin .today2 { top: 2.3rem; }
   .pin .ctl { font-size: 0.68rem; }
-  .pin .mini .lane { height: 0.45rem; min-height: 0; padding: 0; }
+  .pin .mini .lane { height: 0.42rem; min-height: 0; padding: 0; }
   .station, .station.has-side { display: block; padding: 2.2rem 0 2.4rem; }
   .station .when { text-align: left; margin-bottom: 0.3rem; }
   .station .side { margin-top: 1.2rem; }
@@ -338,7 +338,7 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   <div class="row ruler" aria-hidden="true"><span style="left:0.00%">0:00</span><span style="left:20.23%">2:00</span><span style="left:40.45%">4:00</span><span style="left:60.68%">6:00</span><span style="left:80.90%">8:00</span></div>
   <div class="row staff">
     <span class="staffname">R. Green,<br>Jan 2025 to Jan 2027</span>
-    <div class="lane"><span class="dot " style="left:9.05%"></span><a class="lab d" href="#wsc" style="left:9.05%">World Scholar’s Cup</a><span class="dot " style="left:14.97%"></span><span class="dot " style="left:17.97%"></span><span class="dot " style="left:35.57%"></span><span class="tie done" style="left:35.57%;width:26.56%"></span><span class="dot " style="left:62.13%"></span><a class="lab d" href="#locke" style="left:35.57%">Locke essays sent</a><a class="lab d" href="#locke" style="left:62.13%">commended, 3 Oct</a><span class="span" style="left:75.74%;width:6.22%"></span><a class="lab" href="#train" style="left:75.74%">Train Pointillism</a></div><div class="lane"><span class="span" style="left:17.55%;width:15.25%"></span><a class="lab" href="#writing" style="left:17.55%">writing 4part</a><span class="dot " style="left:44.24%"></span><a class="lab d" href="#other" style="left:44.24%">research question</a><span class="dot " style="left:83.04%"></span><a class="lab d" href="#other" style="left:83.04%">preregistered</a></div><div class="lane"><span class="dot " style="left:26.44%"></span><a class="lab d" href="#cismap" style="left:26.44%">CIS-MAP</a><span class="span" style="left:44.24%;width:14.25%"></span><a class="lab" href="#vps" style="left:44.24%">VPS Veritas</a><span class="dot " style="left:62.07%"></span><a class="lab d" href="#prove" style="left:62.07%">what to prove</a><span class="span" style="left:79.76%;width:4.10%"></span><a class="lab" href="#hack" style="left:79.76%">hackathon</a><span class="span plan" style="left:88.36%;width:11.64%"></span><a class="lab plan" href="#other" style="left:88.36%">aiming for TMLR</a></div><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(9.05% - 0.6rem);width:1.2rem"></a><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(14.97% - 0.6rem);width:1.2rem"></a><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(17.97% - 0.6rem);width:1.2rem"></a><a class="hit" href="#locke" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(35.57% - 0.6rem);width:1.2rem"></a><a class="hit" href="#locke" tabindex="-1" aria-hidden="true" style="--l:0;left:calc(62.13% - 0.6rem);width:1.2rem"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="--l:1;left:calc(44.24% - 0.6rem);width:1.2rem"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="--l:1;left:calc(83.04% - 0.6rem);width:1.2rem"></a><a class="hit" href="#prove" tabindex="-1" aria-hidden="true" style="--l:2;left:calc(62.07% - 0.6rem);width:1.2rem"></a><a class="hit" href="#writing" tabindex="-1" aria-hidden="true" style="--l:1;left:17.55%;width:15.25%"></a><a class="hit" href="#vps" tabindex="-1" aria-hidden="true" style="--l:2;left:44.24%;width:14.25%"></a><a class="hit" href="#hack" tabindex="-1" aria-hidden="true" style="--l:2;left:79.76%;width:4.10%"></a><a class="hit" href="#train" tabindex="-1" aria-hidden="true" style="--l:0;left:75.74%;width:6.22%"></a><a class="hit" href="#cismap" tabindex="-1" aria-hidden="true" style="--l:2;left:calc(26.44% - 0.6rem);width:1.2rem"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="--l:2;left:88.36%;width:11.64%"></a>
+    <div class="lane"><span class="dot " style="left:9.05%"></span><a class="lab d" href="#wsc" style="left:9.05%">World Scholar’s Cup</a><span class="dot " style="left:14.97%"></span><span class="dot " style="left:17.97%"></span><span class="dot " style="left:35.57%"></span><span class="tie done" style="left:35.57%;width:26.56%"></span><span class="dot " style="left:62.13%"></span><a class="lab d" href="#locke" style="left:35.57%">Locke essays sent</a><a class="lab d" href="#locke" style="left:62.13%">commended, 3 Oct</a><span class="span" style="left:75.74%;width:6.22%"></span><a class="lab" href="#train" style="left:75.74%">Train Pointillism</a><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="left:calc(9.05% - 0.6rem);width:1.2rem"></a><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="left:calc(14.97% - 0.6rem);width:1.2rem"></a><a class="hit" href="#wsc" tabindex="-1" aria-hidden="true" style="left:calc(17.97% - 0.6rem);width:1.2rem"></a><a class="hit" href="#locke" tabindex="-1" aria-hidden="true" style="left:calc(35.57% - 0.6rem);width:1.2rem"></a><a class="hit" href="#locke" tabindex="-1" aria-hidden="true" style="left:calc(62.13% - 0.6rem);width:1.2rem"></a><a class="hit" href="#train" tabindex="-1" aria-hidden="true" style="left:75.74%;width:6.22%"></a></div><div class="lane"><span class="span" style="left:17.55%;width:15.25%"></span><a class="lab" href="#writing" style="left:17.55%">writing 4part</a><span class="dot " style="left:44.24%"></span><a class="lab d" href="#other" style="left:44.24%">research question</a><span class="dot " style="left:83.04%"></span><a class="lab d" href="#other" style="left:83.04%">preregistered</a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="left:calc(44.24% - 0.6rem);width:1.2rem"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="left:calc(83.04% - 0.6rem);width:1.2rem"></a><a class="hit" href="#writing" tabindex="-1" aria-hidden="true" style="left:17.55%;width:15.25%"></a></div><div class="lane"><span class="span" style="left:44.24%;width:14.25%"></span><a class="lab" href="#vps" style="left:44.24%">VPS Veritas</a><span class="dot " style="left:62.07%"></span><a class="lab d" href="#prove" style="left:62.07%">what to prove</a><span class="span" style="left:79.76%;width:4.10%"></span><a class="lab" href="#hack" style="left:79.76%">hackathon</a><span class="span plan" style="left:88.36%;width:11.64%"></span><a class="lab plan" href="#other" style="left:88.36%">aiming for TMLR</a><a class="hit" href="#prove" tabindex="-1" aria-hidden="true" style="left:calc(62.07% - 0.6rem);width:1.2rem"></a><a class="hit" href="#vps" tabindex="-1" aria-hidden="true" style="left:44.24%;width:14.25%"></a><a class="hit" href="#hack" tabindex="-1" aria-hidden="true" style="left:79.76%;width:4.10%"></a><a class="hit" href="#other" tabindex="-1" aria-hidden="true" style="left:88.36%;width:11.64%"></a></div><div class="lane"><span class="span" style="left:25.21%;width:calc(var(--now) - 25.21%)"></span><a class="lab" href="#cismap" style="left:25.21%">CIS-MAP</a><a class="hit" href="#cismap" tabindex="-1" aria-hidden="true" style="left:25.21%;width:calc(var(--now) - 25.21%)"></a></div>
     <div class="today"><span>today</span></div>
   </div>
   <div class="row ruler months" aria-hidden="true"><span style="left:0.00%">J<b>2025</b></span><span style="left:2.36%" class="hide">F</span><span style="left:4.72%">M</span><span style="left:7.09%">A</span><span style="left:9.28%">M</span><span style="left:10.66%" class="hide">J</span><span style="left:12.03%">J</span><span style="left:13.42%" class="hide">A</span><span style="left:14.79%">S</span><span style="left:16.16%" class="hide">O</span><span style="left:17.55%">N</span><span style="left:20.10%">D</span><span style="left:22.66%">J<b>2026</b></span><span style="left:25.21%" class="hide">F</span><span style="left:27.77%">M</span><span style="left:30.32%">A</span><span style="left:32.88%">M</span><span style="left:44.24%">J</span><span style="left:50.45%">J</span><span style="left:55.13%">A</span><span style="left:58.49%">S</span><span style="left:61.84%">O</span><span style="left:75.74%">N</span><span style="left:82.22%">D</span><span style="left:88.36%">J<b>2027</b></span></div>
@@ -351,7 +351,7 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   <div class="what"><b>Radek Green</b><span id="where">2025</span></div>
   <div class="bar">
    <div class="notes"><img src="/static/score/piece.svg" alt=""></div>
-   <div class="mini"><div class="lane"><span class="dot " style="left:9.05%"></span><span class="lab d" style="left:9.05%">World Scholar’s Cup</span><span class="dot " style="left:14.97%"></span><span class="dot " style="left:17.97%"></span><span class="dot " style="left:35.57%"></span><span class="tie done" style="left:35.57%;width:26.56%"></span><span class="dot " style="left:62.13%"></span><span class="lab d" style="left:35.57%">Locke essays sent</span><span class="lab d" style="left:62.13%">commended, 3 Oct</span><span class="span" style="left:75.74%;width:6.22%"></span><span class="lab" style="left:75.74%">Train Pointillism</span></div><div class="lane"><span class="span" style="left:17.55%;width:15.25%"></span><span class="lab" style="left:17.55%">writing 4part</span><span class="dot " style="left:44.24%"></span><span class="lab d" style="left:44.24%">research question</span><span class="dot " style="left:83.04%"></span><span class="lab d" style="left:83.04%">preregistered</span></div><div class="lane"><span class="dot " style="left:26.44%"></span><span class="lab d" style="left:26.44%">CIS-MAP</span><span class="span" style="left:44.24%;width:14.25%"></span><span class="lab" style="left:44.24%">VPS Veritas</span><span class="dot " style="left:62.07%"></span><span class="lab d" style="left:62.07%">what to prove</span><span class="span" style="left:79.76%;width:4.10%"></span><span class="lab" style="left:79.76%">hackathon</span><span class="span plan" style="left:88.36%;width:11.64%"></span><span class="lab plan" style="left:88.36%">aiming for TMLR</span></div><a href="#wsc" style="--l:0;left:calc(9.05% - 8px);width:16px" aria-label="World Scholar’s Cup"></a><a href="#writing" style="--l:1;left:calc(17.55% - 8px);width:16px" aria-label="Writing 4part"></a><a href="#cismap" style="--l:2;left:calc(26.44% - 8px);width:16px" aria-label="CIS-MAP"></a><a href="#locke" style="--l:0;left:calc(35.57% - 8px);width:16px" aria-label="Two essays for the John Locke prize"></a><a href="#other" style="--l:1;left:calc(44.24% - 8px);width:16px" aria-label="How language models predict each other"></a><a href="#vps" style="--l:2;left:calc(44.24% - 8px);width:16px" aria-label="VPS Veritas"></a><a href="#prove" style="--l:2;left:calc(62.07% - 8px);width:16px" aria-label="Learning what to prove"></a><a href="#train" style="--l:0;left:calc(75.74% - 8px);width:16px" aria-label="Train Pointillism"></a><a href="#hack" style="--l:2;left:calc(79.76% - 8px);width:16px" aria-label="gvhackathon.com"></a></div>
+   <div class="mini"><div class="lane"><span class="dot " style="left:9.05%"></span><span class="lab d" style="left:9.05%">World Scholar’s Cup</span><span class="dot " style="left:14.97%"></span><span class="dot " style="left:17.97%"></span><span class="dot " style="left:35.57%"></span><span class="tie done" style="left:35.57%;width:26.56%"></span><span class="dot " style="left:62.13%"></span><span class="lab d" style="left:35.57%">Locke essays sent</span><span class="lab d" style="left:62.13%">commended, 3 Oct</span><span class="span" style="left:75.74%;width:6.22%"></span><span class="lab" style="left:75.74%">Train Pointillism</span></div><div class="lane"><span class="span" style="left:17.55%;width:15.25%"></span><span class="lab" style="left:17.55%">writing 4part</span><span class="dot " style="left:44.24%"></span><span class="lab d" style="left:44.24%">research question</span><span class="dot " style="left:83.04%"></span><span class="lab d" style="left:83.04%">preregistered</span></div><div class="lane"><span class="span" style="left:44.24%;width:14.25%"></span><span class="lab" style="left:44.24%">VPS Veritas</span><span class="dot " style="left:62.07%"></span><span class="lab d" style="left:62.07%">what to prove</span><span class="span" style="left:79.76%;width:4.10%"></span><span class="lab" style="left:79.76%">hackathon</span><span class="span plan" style="left:88.36%;width:11.64%"></span><span class="lab plan" style="left:88.36%">aiming for TMLR</span></div><div class="lane"><span class="span" style="left:25.21%;width:calc(var(--now) - 25.21%)"></span><span class="lab" style="left:25.21%">CIS-MAP</span></div><a href="#wsc" style="--l:0;left:calc(9.05% - 8px);width:16px" aria-label="World Scholar’s Cup"></a><a href="#writing" style="--l:1;left:calc(17.55% - 8px);width:16px" aria-label="Writing 4part"></a><a href="#cismap" style="--l:3;left:25.21%;width:calc(var(--now) - 25.21%)" aria-label="CIS-MAP"></a><a href="#locke" style="--l:0;left:calc(35.57% - 8px);width:16px" aria-label="Two essays for the John Locke prize"></a><a href="#other" style="--l:1;left:calc(44.24% - 8px);width:16px" aria-label="How language models predict each other"></a><a href="#vps" style="--l:2;left:calc(44.24% - 8px);width:16px" aria-label="VPS Veritas"></a><a href="#prove" style="--l:2;left:calc(62.07% - 8px);width:16px" aria-label="Learning what to prove"></a><a href="#train" style="--l:0;left:calc(75.74% - 8px);width:16px" aria-label="Train Pointillism"></a><a href="#hack" style="--l:2;left:calc(79.76% - 8px);width:16px" aria-label="gvhackathon.com"></a></div>
    <div class="ph"></div><div class="today2"></div>
    <div class="ctl"><button type="button" class="lis">Listen</button><button type="button" class="snd">Sound on scroll: off</button></div>
   </div>
@@ -456,9 +456,9 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
   <p>Judging ran in three rounds, on the product, a recorded interview and the code, and 18 teams, nine in each division, reached the live final, held from 5 to 7 December as video interviews with the judges. I coordinated all of the interviews and sat in on every one. The results were announced at the closing ceremony on 9 December, and the winning teams came from South Korea, Germany, Jordan, Brazil, the Philippines and Singapore. Every team that took part can now get a certificate and read written feedback on its entry in its team portal.</p>
   <p>Both ceremonies were pre-recorded and streamed on YouTube, each after an hour-long countdown. I made the countdowns and the animated graphics, wrote the scripts and presented both ceremonies with Ms Dutt, while two other Grade 11 students, Rafael and Steve, recorded and edited the footage. The last week was the busiest. I was still finding a judge on the final day of the live final, and the finished edit of the closing ceremony only arrived on the evening it streamed, but both ceremonies started on time and ran without problems. You can watch the <a href="https://www.youtube.com/live/AaMOz7AKqkA">opening ceremony</a> and the <a href="https://www.youtube.com/live/2dZVTKhU1ME">closing ceremony</a>. My <a href="https://gvhackathon.com/certificate/RFMU9TFZ3X29">certificate of leadership</a>, signed by the Head of School, records my role as organiser.</p></div>
 </section>
-<section class="station here" id="today" data-f="0.8488" aria-labelledby="today-h">
+<section class="station here" id="today" data-f="0.8508" aria-labelledby="today-h">
   <p class="when"></p>
-  <div><h2 id="today-h">Today, 14 December 2026</h2></div>
+  <div><h2 id="today-h">Today, 15 December 2026</h2></div>
 </section>
 <section class="station ahead" id="coda" data-f="0.8836" aria-labelledby="coda-h">
   <p class="when">2027</p>
@@ -469,7 +469,7 @@ footer { border-top: 1px solid #000; margin-top: 2rem; padding-top: 1rem; font-s
 </section>
 </div>
 </main>
-<footer><span>IB Diploma: HL Mathematics AA, HL Physics, HL Economics, SL Theatre, SL English Literature and French ab initio, plus AP Computer Science Principles.</span><span><a href="mailto:radoslawgreen@gmail.com">radoslawgreen@gmail.com</a>, <a href="https://orcid.org/0009-0007-6504-7116">ORCID</a>. Last updated 14 December 2026.</span></footer>
+<footer><span>IB Diploma: HL Mathematics AA, HL Physics, HL Economics, SL Theatre, SL English Literature and French ab initio, plus AP Computer Science Principles.</span><span><a href="mailto:radoslawgreen@gmail.com">radoslawgreen@gmail.com</a>, <a href="https://orcid.org/0009-0007-6504-7116">ORCID</a>. Last updated 15 December 2026.</span></footer>
 </div>
 <script>
 var LEN = 593.32;
