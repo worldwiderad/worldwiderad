@@ -292,6 +292,37 @@ seed(71);
   ], [{ L: 0, pts: [[14, 176], [22, 150], [34, 126], [46, 110], [62, 106]] }, { L: 1, pts: [[66, 104], [76, 97], [100, 94], [149, 94]] }], 470);
 }
 
+// goaring.com: the site's own picture of a search. A lamp on a stand shines through three sheets of paper,
+// each a set with a hole for every item in it, and a beam of light is an item. Four beams get through the
+// first sheet, two through the second and one through all three, which lands on a card as the answer.
+// The thread climbs the lamp's stand and leaves it as that one beam. The sheets stand turned, a little
+// apart, and the camera flies between the first and the second, with beams passing above and below it.
+seed(76);
+{
+  const s = 1.7, rows = [-30, -15, 0, 15, 30], cols = [-18, 0, 18], mid = 105; // rows and columns of a sheet, in its own units; the camera passes at the middle row
+  const hole = (x, y) => ellipse(x, y, 2.9, 2.9, 'k1'), spot = (x, y) => fill(ellipsePts(x, y, 2.2, 2.2, 0, 360, 0, 0.03, 30));
+  // a sheet: its outline and stand, the holes off the beams' line, then what happens on that line (o = hole, x = a beam stops here)
+  const sheet = (side, centre, w = 30, h = 44) => {
+    const it = [poly([[-w, -h], [w, -h], [w, h], [-w, h], [-w, -h]], 'k'), line(0, h, 0, 73, 'k1', { over: 0 }), line(-7, 73, 7, 73, 'k1', { over: 0.1 })];
+    side.forEach(([c, r]) => it.push(hole(cols[c], rows[r])));
+    centre.split('').forEach((ch, r) => { if (ch === 'o') it.push(hole(0, rows[r])); else if (ch === 'x') it.push(spot(0, rows[r])); });
+    return it;
+  };
+  const at = u => [(u - 120) * s, (mid - 178) * s, 0], U = [85, 152, 189, 213], v = r => mid + rows[r];
+  const lamp = [poly([[30, 85], [44, 77], [44, 103], [30, 95], [30, 85]], 'k'), curve([[44, 84], [48.6, 85.6], [50.4, 90], [48.6, 94.4], [44, 96]], 'k1', 0.1),
+    line(26, 150, 15, 178, 'k1', { over: 0.1 }), line(26, 150, 37, 178, 'k1', { over: 0.1 }), ellipse(27.5, 94.5, 2.6, 2.6, 'k1'),
+    { t: 'kd', d: smooth([[45, 78], [U[0] - 3, v(0) - 8]]) }, { t: 'kd', d: smooth([[45, 102], [U[0] - 3, v(4) + 8]]) }];
+  const beams = [line(U[0], v(0), U[1], v(0), 'k1', { over: 0 }), line(U[0], v(3), U[1], v(3), 'k1', { over: 0 }), line(U[0], v(4), U[2], v(4), 'k1', { over: 0 })];
+  const card = [poly([[-13, -18], [13, -18], [13, 18], [-13, 18], [-13, -18]], 'k'), line(0, 18, 0, 88, 'k1', { over: 0 }), line(-6, 88, 6, 88, 'k1', { over: 0.1 }), spot(0, 0)];
+  scene('goaring', [
+    lay([...lamp, ...beams], UP(), [0, 0, 0], [120, 178], s),
+    lay(sheet([[0, 0], [0, 2], [0, 3], [2, 1], [2, 2], [2, 4]], 'oo oo'), UP(-58), at(U[0]), [0, 0], s),
+    lay(sheet([[0, 1], [0, 3], [0, 4], [2, 0], [2, 2]], 'xo xo'), UP(-58), at(U[1]), [0, 0], s),
+    lay(sheet([[0, 0], [0, 2], [2, 1], [2, 3], [2, 4]], ' o  x'), UP(-58), at(U[2]), [0, 0], s),
+    lay(card, UP(-58), [(U[3] - 120) * s, (v(1) - 178) * s, 0], [0, 0], s),
+  ], [{ L: 0, pts: [[6, 178], [20, 177.4], [26, 171], [26, 130], [26, 103], [29, 93.5], [36, 90.3], [44, 90], [U[0], 90], [U[1], 90], [U[2], 90], [U[3], 90]] }], 490);
+}
+
 // Next: a symphony in movements I to IV, fanned out, and the conductor's baton, which is where the thread ends.
 seed(81);
 {
@@ -325,6 +356,7 @@ const M = {};
   M.prove = [fill(ellipsePts(0, 3.5, 3.8, 3.8, 0, 360, 0, 0.03, 30)), curve([[0, -0.5], [0.6, -4], [1.6, -8]], 'k1', 0.05), fill(ellipsePts(4.6, -6.4, 3.6, 1.4, 0, 360, -30, 0.02, 30))];
   M.train = [{ t: 'p', dots: stipple(ellipsePts(0, 0, 9, 6.4, 0, 360, 0, 0.08, 24), 14, { space: 2.6, rmin: 0.7, rmax: 1.3 }) }];
   M.hack = [poly([[-4, -6], [-9, 0], [-4, 6]], 'k1'), line(2.2, -7.5, -1.2, 7.5, 'k1', { over: 0 }), poly([[4, -6], [9, 0], [4, 6]], 'k1')];
+  M.goaring = [poly([[-6.5, -9], [6.5, -9], [6.5, 9], [-6.5, 9], [-6.5, -9]], 'k1'), ellipse(-2.6, -4.6, 1.5, 1.5, 'k1'), ellipse(2.8, 0.2, 1.5, 1.5, 'k1'), ellipse(-2.2, 5, 1.5, 1.5, 'k1')];
 }
 
 // compact output: each item as [kind, data]

@@ -65,7 +65,7 @@
   // ---- the drawings, one per section, placed along the piece
   var stations = [].slice.call(document.querySelectorAll('.journey .station')), scenes = [], todayZ = 421.5 * K, lastT = 0;
   stations.forEach(function (el, i) {
-    var t = el.dataset.f === '' ? lastT + 24 : +el.dataset.f * LEN; lastT = t;
+    var t = el.dataset.z ? +el.dataset.z : el.dataset.f === '' ? lastT + 24 : +el.dataset.f * LEN; lastT = t; // data-z: where the drawing stands, in seconds of music, when that differs from the section's place on the timeline
     var st = { el: el, id: el.id, z: t * K, read: t * K - D, anchor: 0, text: el.querySelector('div') || el }, raw = W.scenes[el.id];
     if (el.id === 'today') todayZ = st.z;
     if (raw) {
